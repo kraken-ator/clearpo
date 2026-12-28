@@ -1,0 +1,1261 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath fill='%2307acaa' d='M22 2 4 12v20l18 10 13-7-7-4-6 3-11-6V16l11-6 6 3 7-4z'/%3E%3Cpath fill='%232e80d8' d='m17 18 13-7 7 4-13 7zM17 23l7 4 13-7v7l-13 7-7-4z'/%3E%3C/svg%3E"><title>ClearPO · Accounts payable</title>
+<script>
+try{document.documentElement.dataset.theme=localStorage.getItem('clearpo-theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#18283a;font:14px/1.5 system-ui;font-variant-numeric:tabular-nums}
+header{background:#11283b;color:white}nav,main{max-width:1290px;margin:auto;padding:0 4%}nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}nav{height:66px}nav b{font-size:21px;letter-spacing:-.8px}nav span{color:#baced8;font-size:13px}main{padding-bottom:70px}h1{font-size:30px;letter-spacing:-1px;margin:28px 0 22px}h2{font-size:17px;letter-spacing:-.35px;margin:0}h3{font-size:14px;margin:20px 0 8px}small,.muted{color:#5b6f80;font-size:13px}button,input,select{font:inherit}button,select,input{border:1px solid #d2dce3;border-radius:8px;padding:9px 13px;background:white;color:inherit;max-width:100%}button,select,summary{cursor:pointer}button{font-weight:600}button:hover,tbody tr:hover{background:#f0f7f7}button:disabled{opacity:.55;cursor:wait}.primary{background:#07695e;color:white;border-color:#07695e}.primary:hover{background:#085049}.actions{display:flex;gap:8px;flex-wrap:wrap}
+section,aside{background:white;border:1px solid #dfe5eb;border-radius:14px;min-width:0;overflow:hidden;margin-bottom:20px}.pad{padding:20px}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 0}.stats div{padding:0 22px;border-left:1px solid #e6ebef}.stats div:first-child{border:0}.stats b{display:block;font-size:25px;letter-spacing:-.8px;margin-top:6px}.scroll{overflow:auto}table{border-collapse:collapse;text-align:left;width:100%;white-space:nowrap}td,th{padding:13px 18px;border-top:1px solid #e8edf1}th{font-weight:500;background:#f8fafb;color:#516677;font-size:12px}td:last-child,th:last-child{text-align:right}td button,.link{color:#00685b;padding:0;border:0;background:none}a{color:#08665b}td button:hover,.link:hover{text-decoration:underline}.badge{display:inline-block;font-size:12px;font-weight:600;color:#435667;background:#eef1f5;border-radius:20px;padding:4px 10px}.Approved,.passed{color:#06604c;background:#def6ec}.Review,.unknown{background:#fff1d7;color:#874510}.Partial{background:#e5edff;color:#264fa2}.Rejected,.Failed,.failed{background:#ffe7e9;color:#9f303e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.samples{display:grid;gap:9px;margin-top:14px}.samples button{text-align:left;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:14px}.samples small{font-weight:400}.drop{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#f7fbfa;border:1px dashed #8eb5b4;min-height:235px;padding:18px;border-radius:9px;margin:15px 0}.drop.drag{background:#e0f8f2}.drop b{font-size:17px}.drop span{font-size:30px;color:#087467}.empty{text-align:center;padding:38px 12px}.note{padding:16px;background:#eef6f5;border-radius:9px;margin-top:14px;overflow-wrap:anywhere}.note p{margin:5px 0 12px}.log{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.log span{padding:5px 10px;background:#edf3f6;border-radius:5px;font-size:12px}details{border-top:1px solid #e1e6ea;padding:12px 0}summary{font-weight:550}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f9fa;padding:12px;font-size:12px}#msg{color:#94462a}.cell{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e9edf0;padding:10px 0;overflow-wrap:anywhere}.cell b{white-space:pre-wrap}iframe{width:100%;height:490px;border:1px solid #dbe2ea;margin-top:12px} [hidden]{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:1fr;gap:0}.stats{grid-template-columns:1fr 1fr;row-gap:18px}.stats div{padding:0 14px}.stats b{font-size:20px}nav span{font-size:11px}h1{font-size:24px}.pad{padding:15px}td,th{padding:11px}input{width:100%}.samples small{display:none}}
+nav b{display:flex;align-items:center;gap:10px;cursor:pointer}nav svg{width:40px;height:40px}
+.hero{background:linear-gradient(115deg,#102e41,#10595c);color:white;position:relative;padding:26px 28px}.hero h2{font-size:22px}.hero p{color:#d3e8e9;margin:5px 0 18px}.hero button{color:#133549;border:0}.hero button:first-child{background:#92edd3}.hero button:hover{background:#ddfff7}
+#notice{background:#fff7e9;padding:20px;border:1px solid #efdbb3;border-radius:12px;margin-bottom:18px}#notice p{margin:6px 0 14px}
+#guide{padding:18px;margin-bottom:16px}.stats b{color:#104c50}#stats div:nth-child(3) b{color:#a0530c}
+#file::file-selector-button{border:0;border-radius:5px;background:#d7efe9;color:#12544b;padding:7px 12px;margin-right:10px;cursor:pointer}
+nav a{color:white;text-decoration:none} .actions{align-items:center} #export:disabled{cursor:default}
+
+:root{--ocean:linear-gradient(110deg,#1e4ac0,#08649a 52%,#04795d)}
+header{background:#0a1a33}
+nav span{margin-left:auto}
+#theme{display:flex;align-items:center;gap:8px;background:#ffffff0c;color:#eff7ff;border-color:#ffffff38;font-size:13px;padding:7px 12px}
+#theme:hover{background:#ffffff22}
+#theme svg{height:17px;width:17px}
+[data-theme=dark] .moon,[data-theme=light] .sun{display:none}
+.hero,.primary{background:var(--ocean);border-color:transparent}
+.hero p{color:#e3f5ff}
+.hero button:first-child{background:#fff;color:#163566}
+.hero button:not(:first-child){background:#10274f55;color:#fff;box-shadow:inset 0 0 0 1px #ffffff60}
+.hero button:hover,.primary:hover{filter:brightness(1.15);box-shadow:0 0 0 2px #89d9ff}
+.stats b{color:#174f97}
+a,td button,.link{color:#1857ad}
+:focus-visible{outline:3px solid #60adff;outline-offset:2px}
+@media(max-width:620px){nav span{display:none}nav{flex-wrap:nowrap}#theme{padding:7px 9px}}
+html[data-theme=dark]{color-scheme:dark}
+[data-theme=dark] body{background:#050505;color:#f4f4f5}
+[data-theme=dark] header{background:#090909;border-bottom:1px solid #242424}
+[data-theme=dark] :is(section,aside):not(.hero){background:#111111;border-color:#282828}
+[data-theme=dark] .hero{--ocean:linear-gradient(112deg,#2144b1,#105885 53%,#056951);border-color:#38769a}
+[data-theme=dark] :is(button:not(.primary,.link),select,input):not(.hero *,td *,#theme){background:#191919;border-color:#393939}
+[data-theme=dark] :is(button:not(.primary,.link),tbody tr):hover:not(.hero *,td *,#theme){background:#242424}
+[data-theme=dark] :is(small,.muted,th){color:#bbbbbf}
+[data-theme=dark] :is(td,th,details,.cell,.stats div,iframe){border-color:#2b2b2d}
+[data-theme=dark] :is(th,pre,.drop){background:#0b0b0b}
+[data-theme=dark] .drop{border-color:#497ba4}
+[data-theme=dark] :is(.drop.drag,.note,.log span){background:#19191b}
+[data-theme=dark] :is(.drop span,.stats b,td button,.link,main a){color:#86c5ff}
+[data-theme=dark] #stats div:nth-child(3) b{color:#ffd28d}
+[data-theme=dark] #stats div:last-child b{color:#64e2bc}
+[data-theme=dark] :is(.Approved,.passed){background:#103e38;color:#75f0c5}
+[data-theme=dark] :is(.Review,.unknown,#notice){background:#382c1d;color:#ffda99;border-color:#825e31}
+[data-theme=dark] .Partial{background:#193961;color:#a0ceff}
+[data-theme=dark] :is(.Failed,.Rejected,.failed){background:#492735;color:#ffb0bc}
+[data-theme=dark] #msg{color:#ffba99}
+[data-theme=dark] input::placeholder{color:#a6bbd3}
+[data-theme=dark] #file::file-selector-button{background:#23456e;color:#daf2ff}
+iframe{color-scheme:light}
+.editgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;padding:12px 0;border-bottom:1px solid #8885}
+.note label,details label{display:block;font-size:13px;margin:8px 0}
+.note label input, details label input{display:block;width:100%;margin-top:4px}
+details label input[type=checkbox]{display:inline;width:auto}
+#lab select{max-width:100%}
+.receipt-error:not(:empty){margin:10px 0;padding:12px 14px;border:1px solid #ef9696;border-radius:9px;background:#fff1f1;color:#931919;font-weight:600}
+[data-theme=dark] .receipt-error:not(:empty){background:#32191e;color:#ffc3c3;border-color:#913a46}
+input[aria-invalid=true]{outline:2px solid #ed5151;outline-offset:2px}
+:root{--surface:#fff;--edge:#dce4ec;--soft:#f2f6fa;--ink:#14263c;--dim:#587086;--blue:#1459b2}
+[data-theme=dark]{--surface:#111113;--edge:#2b2c30;--soft:#1a1b1f;--ink:#f1f4fa;--dim:#a5acba;--blue:#89c6ff}
+.glyph{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;vertical-align:-3px;margin-right:7px}
+#procurement{background:transparent;color:#ecf6ff;border-color:#ffffff40;font-size:13px}
+#procurement:hover{background:#ffffff15}
+#directory{width:min(920px,95vw);max-height:86vh;padding:26px;border:1px solid var(--edge);border-radius:20px;background:var(--surface);color:var(--ink);box-shadow:0 30px 120px #0005}
+#directory::backdrop{background:#030b1bb0;backdrop-filter:blur(4px)}
+#directory h2{font-size:22px}#directoryTabs{margin:20px 0 16px}
+#directoryTabs button[aria-pressed=true]{color:var(--blue);border-color:var(--blue);background:var(--soft)}
+#recordSearch{width:100%;margin-bottom:14px}#directory .heading{margin:20px 0 12px}
+#directory td,#directory th{padding:12px}#directory table{font-size:13px}
+#directory td button.ref{border:0;padding:0;background:none}
+button.ref{font-size:13px;color:var(--blue);background:var(--soft);border:1px solid var(--edge);padding:7px 10px}
+button.ref:hover{text-decoration:underline}
+#record .decision{--accent:#2dd4ae;--tint:#149d7815;border-top:3px solid var(--accent);background:linear-gradient(110deg,var(--tint),transparent 68%),var(--surface)}
+#record .tonePartial{--accent:#529fff;--tint:#248aff1e}
+#record .toneReview{--accent:#eba126;--tint:#f59e0b19}
+#record .toneRejected,#record .toneFailed{--accent:#f36b83;--tint:#ed45641a}
+.verdict{display:flex;gap:16px;align-items:center;padding:24px 26px 14px}
+.symbol{background:var(--accent);color:#071727;padding:13px;display:flex;border-radius:16px}
+.symbol svg{margin:0;width:30px;height:30px}
+.verdict h2{font-size:25px;letter-spacing:-.8px;line-height:1.35}
+.subtext,.caption{color:var(--dim);font-size:13px}
+.totals{display:flex;flex-wrap:wrap;gap:14px 46px;padding:6px 26px 20px}
+.totals strong{display:block;font-size:23px;letter-spacing:-.6px}
+.meter{height:5px;background:#dca242;margin:0 26px 18px;border-radius:6px;overflow:hidden}
+.meter div{height:100%;background:#18b890}
+.policy{border-top:1px solid var(--edge);display:flex;gap:10px 16px;padding:13px 26px;font-size:13px;flex-wrap:wrap}
+.policy b{color:var(--blue)}
+.caption{border-top:1px solid var(--edge);padding:12px 20px}
+.comparison td small{display:block;font-size:12px}
+.comparison td,.comparison th{padding:13px 16px}
+.badge .glyph{width:14px;height:14px;margin-right:4px}
+#record .note{margin:0 0 12px;background:var(--soft)}#record .note:empty{display:none}
+#record .pad>details:first-child{border:0}
+#record .pad>details:last-child{padding-bottom:0}
+#record .actions input[type=checkbox]{width:auto}
+#record .note label{display:flex;flex-direction:column;gap:5px}
+#record .note label:has([type=checkbox]){flex-direction:row;align-items:center}
+#record .log{margin:14px 0 4px}
+#lab.compact{padding:10px 16px}#lab.compact>:not(.row){display:none}
+#lab.compact h2{font-size:14px}
+#lab.compact button{font-size:12px;padding:6px 10px}
+#filters{padding:0 20px 16px}
+#filters[hidden]{display:none}
+#inspect{margin:0 0 14px;padding:15px 18px;border-radius:12px;border:1px solid var(--edge);background:var(--surface)}
+#inspect>.grid{margin-top:18px}
+#inspect section{margin-bottom:0}
+#record .note .actions{margin-top:12px}
+#record h3{margin:4px 0 12px}
+#record .note p:last-child{margin-bottom:0}
+#record #notes{margin-top:10px}
+@media(min-width:970px){.decision{display:grid;grid-template-columns:1fr auto;align-items:center}.totals{padding:24px;gap:30px}.meter,.policy{grid-column:1/-1}.verdict{padding:24px}}
+@media(max-width:800px){nav>span{display:none}#procurement{margin-left:auto}#directory{padding:16px}.totals{gap:14px}.totals strong{font-size:18px}.verdict{padding:16px}.verdict h2{font-size:21px}.symbol{padding:9px}.verdict svg{width:23px;height:23px}.comparison td,.comparison th{padding:10px}.pad{padding:14px}#directoryTabs button{font-size:12px;padding:7px}.policy,.totals{padding:12px 16px}}
+@media(max-width:520px){#themeLabel{display:none!important}#theme{gap:0}nav b{font-size:17px;gap:5px}#procurement{padding:8px}#procurement svg{display:none}main{padding:0 3%}h1{font-size:21px;margin:16px 0}}
+.comparison tr.focusline{background:color-mix(in srgb,#e9a239 8%,transparent)}
+.focusline td:first-child{box-shadow:inset 3px 0 #e9a239}
+#record .note .actions input:not([type=checkbox]){max-width:100%;min-width:0}
+#record .note label{min-width:0}
+@media(max-width:720px){
+.comparison table,.comparison tbody{display:block}
+.comparison thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.comparison tr{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--edge);align-items:center;position:relative;padding:10px 12px;gap:7px 2px}
+.comparison td{border:none;padding:0;white-space:normal;overflow-wrap:anywhere}
+.comparison td:first-child{grid-column:1/6;padding-right:100px;box-shadow:none}
+.comparison td:last-child{position:absolute;right:12px;top:10px}
+.comparison td[data-key]::before{content:attr(data-key);display:block;color:var(--dim);font-size:11px}
+.comparison .badge{font-size:11px}
+#record .note .actions label{width:100%}
+#directory td{padding:8px}
+}
+#live:empty{display:none}
+#live:not(:empty),.trace{background:var(--surface);border:1px solid var(--edge);border-radius:12px;padding:14px 18px;margin:0 0 18px}
+.trace{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;font-size:13px}
+.trace small{margin-left:auto}
+.trace .glyph{width:15px;height:15px;color:var(--blue)}
+#record label:has(input[type=checkbox]){display:flex;align-items:center;flex-flow:row nowrap;justify-content:flex-start;gap:10px;margin:12px 0;line-height:1.4}
+#record input[type=checkbox]{flex:0 0 18px;width:18px!important;min-width:18px!important;height:18px;padding:0;margin:0;accent-color:#1982cf}
+.kit-option{padding:15px 0;border-top:1px solid var(--edge)}
+.kit-option .scroll{margin:10px 0;border-radius:9px}
+.kit-option td,.kit-option th{padding:10px 12px}
+#record .kit-option h3{margin:4px 0}
+#record .kit-verify{max-width:760px;display:grid;gap:10px}
+.kit-verify select,.kit-verify input:not([type=checkbox]){width:100%;min-width:0}
+.kit-verify button{justify-self:start}
+.deliveryHistory{margin:8px 0 12px;border:1px solid #89929e40;border-radius:15px;overflow:hidden}
+.deliveryHistory .row{padding:16px 20px;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.deliveryHistory h3{margin:0;display:flex;align-items:center;gap:8px}
+.deliveryRow,.clearGrid{display:grid;grid-template-columns:minmax(0,1.6fr) 1fr 1fr 12px;gap:12px;width:100%;text-align:left;align-items:center;padding:16px 20px;border:0;border-top:1px solid #89929e33;border-radius:0;background:transparent;color:inherit;font-size:15px;font-weight:400}
+.deliveryRow.origin{pointer-events:none;opacity:1}
+.deliveryRow:not(.origin):hover{background:#428fff12}
+.deliveryRow b,.clearGrid b{display:flex;gap:8px;align-items:center;font-variant-numeric:tabular-nums}
+.deliveryRow small,.clearGrid small{display:block;opacity:.72;font-size:13px;margin:4px 0}
+.deliveryRow>span:last-child:not(:nth-child(3)){font-size:24px;color:#589ae7}
+.clearGrid{grid-template-columns:repeat(3,1fr)}
+.clearGrid b{font-size:20px}.clearGrid>div:last-child b{color:#159f84}
+.deliveryHistory>.caption{display:block;padding:12px 20px}
+@media(max-width:640px){.deliveryRow,.clearGrid{grid-template-columns:1fr 1fr;font-size:14px}.deliveryRow>span:first-child,.clearGrid>div:last-child{grid-column:1/-1}.deliveryRow>span:nth-child(4){display:none}}
+.receivingBox{padding:22px;margin:16px 0;background:var(--surface);border:1px solid var(--edge);border-radius:16px}
+.receivingBox h3,.savedRequest b{display:flex;align-items:center;gap:9px;margin:0}
+.deliveryItem{border:1px solid var(--edge);border-radius:12px;padding:18px;margin:15px 0;background:var(--soft)}
+.deliveryItem progress{display:block;width:100%;height:9px;border:none;border-radius:6px;overflow:hidden;margin:12px 0 8px;accent-color:#139983}
+.deliveryItem progress::-webkit-progress-bar{background:#8b97a740}
+.deliveryItem progress::-webkit-progress-value{background:linear-gradient(90deg,#287beb,#0da888)}
+.deliveryItem .row small,.receiptFoot,.deliveryItem .row span{color:var(--dim)}
+.receiptForm{display:flex;align-items:end;gap:20px;flex-wrap:wrap;margin:19px 0 9px}
+.receiptForm input[type=number]{display:block;width:135px;margin-top:6px;padding:10px}
+.receiptForm .receiptVerify{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+.receiptForm input[type=checkbox]{margin:0;width:19px;height:19px;accent-color:#119688}
+.receiptForm button{margin-left:auto;min-height:44px}
+.receiptFoot{font-size:13px}.receiptFoot button{font-size:14px}
+.draftText,.savedRequest,.queueNote div{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.draftText{display:block;width:100%;padding:12px;margin:8px 0 12px;resize:vertical;border-radius:10px;border:1px solid var(--edge);background:var(--surface);color:inherit;font:inherit}
+.savedRequest{padding:16px;background:var(--soft);border-left:3px solid var(--blue);border-radius:9px;margin:14px 0}
+#table .queueNote{padding:0;border:0;background:transparent;margin:6px 0 0;font-size:13px}
+#table .queueNote summary{color:var(--blue);padding:0;cursor:pointer}
+#table .queueNote div{width:clamp(220px,24vw,340px);padding:8px 0;white-space:pre-wrap}
+@media(max-width:650px){.receivingBox{padding:12px}.receiptForm{display:grid;gap:6px}.receiptForm button,.receiptForm input[type=number]{width:100%}}
+.identityChoice{display:flex;flex-wrap:wrap;gap:12px;border:0;margin:16px 0;padding:0}
+.identityChoice legend{margin-bottom:10px;font-weight:600}
+.identityChoice label{cursor:pointer;display:flex;align-items:center;gap:9px;padding:12px 16px;border:1px solid var(--edge);border-radius:10px}
+.identityChoice input{width:16px;height:16px;accent-color:var(--blue);margin:0}
+.identityChoice label:has(:checked){border-color:var(--blue);background:var(--soft)}
+.identityChoice label:has(:focus-visible){outline:2px solid var(--blue)}
+
+#home .hero{padding:clamp(22px,4vw,42px);border-radius:20px}
+#home .hero h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.035em;line-height:1.2;margin:0}
+#home .hero p{max-width:60ch;margin:10px 0 22px;font-size:16px}
+#home .hero button{min-height:46px;padding:10px 18px}
+#home .hero button:not([hidden]):first-of-type,#home .hero #queue[hidden]+button{background:white;color:#143966}
+#homeTools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 18px}
+#homeTools button{font-size:14px}
+#homeTools #help{margin-left:auto}
+#insights{margin-bottom:20px}
+#insights summary{cursor:pointer;font-weight:600;padding:4px}
+#insights section{margin:12px 0}
+#filters{padding:0 20px 16px}
+#historyPanel .actions{flex-wrap:wrap}
+#historyPanel input{max-width:100%;min-width:0}
+#intake .drop{cursor:pointer}
+#intake .drop:focus-within{outline:2px solid var(--blue)}
+@media(max-width:620px){#home .hero button,#historyPanel .actions,#historyPanel input{width:100%}#homeTools #help{margin-left:0}#home .hero .actions{align-items:stretch;flex-direction:column}}
+
+#record .policy{align-items:center;gap:14px;padding-block:18px;font-size:15px}
+#record .policy>span{flex:1 1 320px;max-width:78ch;margin-right:auto}
+#record .policy button{white-space:normal;min-height:42px}
+#record .policy:empty,#record .subtext:empty{display:none}
+#record .task:focus{outline:3px solid var(--blue);outline-offset:-3px}
+#record .task{scroll-margin:18px;border-radius:12px}
+#record .matchPair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+#record .matchPair div{border:1px solid var(--edge);border-radius:10px;padding:12px;overflow-wrap:anywhere}
+#record .matchPair small{display:block;margin-bottom:3px}
+#record .matchPair b{font-size:17px}
+#record .task h3{margin:0 0 8px}
+#record .task .actions{flex-wrap:wrap}
+#record .task select{max-width:100%}
+#record .task p{max-width:80ch}
+@media(max-width:600px){#record .policy button{width:100%}#record .policy{padding:16px}#record .matchPair{grid-template-columns:1fr}}
+</style>
+<header><nav><a href="/" aria-label="ClearPO home"><b><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M35 9L22 2 4 12v20l18 10 13-7-7-4-6 3-11-6V16l11-6 6 3z" fill="#81e5c9"/><path d="M17 18l13-7 11 6-13 7z" fill="#fff"/><path d="M17 22l11 6 13-7v6l-13 7-11-6z" fill="#65b9dc"/></svg>ClearPO</b></a><span>Accounts payable &nbsp; / &nbsp; Local sandbox</span><button id="procurement">Procurement</button><button id="theme" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg><span id="themeLabel" style="display:inline;color:inherit"></span></button></nav></header>
+<dialog id="directory" aria-labelledby="directoryTitle"><div class=row><h2 id=directoryTitle>Procurement records</h2><button id=closeDirectory>Close</button></div><small>Sample orders and deliveries · View only</small><div class=actions id=directoryTabs></div><div id=directoryBody></div></dialog><main><div class=row><h1 id=title>Invoice workspace</h1><div class=actions><button id=back hidden>← Workspace</button><button id=newBtn hidden class=primary>＋ Upload PDF</button></div></div>
+<section id=lab class=pad hidden><div class=row><h2>Try a test case</h2><div class=actions><button id=toggleLab hidden>Change case</button><button id=leave>Return to workspace</button></div></div><p class=muted>Starting a test clears the previous test. Your main invoices stay safe.</p><div class=actions><select aria-label="Test case" id=caseList></select><button class=primary id=trial>Run case</button><a id=preview target=_blank rel=noopener>View input PDF ↗</a></div><details><summary>Expected outcome</summary><p id=expect></p></details></section>
+<div role=alert id=msg></div><div id=live role=status></div>
+<div id=notice hidden role=alert></div><div id=intake class=grid hidden><section class=pad><h2>Upload an invoice</h2>
+<label class=drop id=drop><span>⇧</span><b>Drop a PDF here</b><input type=file id=file accept=".pdf" aria-label="Select invoice"><small>4 MB max · up to 5 pages · sample invoices only</small></label>
+<div id=cloudChoice hidden><label><input type=checkbox id=useGroq> Get AI suggestions for this check</label><p class=muted>Groq receives unclear field labels or item descriptions and matching options. Use sample data only.</p></div><p id=modelstatus class=muted hidden></p><p id=azstatus class=muted>The PDF is read on this device.</p><button hidden id=az>Check locally, then use Azure if needed</button> <button id=submit class=primary>Check invoice</button><p class=muted>If anything is hard to read, we’ll ask you to check it.</p></section>
+<section class=pad><h2>Choose a sample invoice</h2><div id=samples class=samples></div><p class=muted>Click a sample to check it. Checking an approved invoice again will flag it as a duplicate.</p></section></div>
+<dialog id=changedWorkspace style="max-width:min(420px,88vw);border-radius:16px;padding:24px;background:var(--panel, Canvas);color:inherit">
+<h2>Another tab switched cases</h2><p>We stopped this action so it cannot change the wrong invoice. Copy any notes you want to keep before you reload.</p>
+<button onclick="this.closest('dialog').close()">Keep reading</button> <button class="primary" onclick="location.reload()">Reload to see the current case</button></dialog>
+<div id=record hidden></div>
+<dialog id="expired" aria-labelledby="expiredTitle" style="max-width:min(420px,88vw);border:1px solid #727b87;border-radius:16px;padding:24px;background:var(--panel, Canvas);color:inherit">
+<h2 id="expiredTitle">This workspace has expired</h2>
+<p>Demo history resets after an hour of inactivity or a server restart. Your last request was not processed. Start a new workspace and upload the sample again.</p>
+<button class="primary" onclick="location.reload()">Start new workspace</button></dialog>
+<div id=home><section class=hero><h2 id=summary>Check an invoice</h2><p><span id=homeHint>Choose a sample or upload a test PDF. ClearPO checks what you ordered, what arrived and what the supplier billed.</span></p><div class=actions><button id=queue hidden>Needs attention</button><button id=try>Try a sample</button><button id=uploadHome>Upload a PDF</button></div></section>
+<div id=homeTools><button id=openLab>Test cases</button><button id=help aria-expanded=false aria-controls=guide>How it works</button></div>
+<section id=guide class=pad hidden><h2>How matching works</h2><p>We check each item against the purchase order and delivery records. If you ordered 10, received 8 and already approved 3, only 5 more can be approved.</p><p>Partial means we approved part of the bill. Review means we need you to check something. ClearPO never sends money.</p><button id=closeGuide>Close guide</button></section>
+<details id="insights" hidden><summary>View totals and approval rates</summary><section class=stats id=stats></section><section class="pad">
+<div class="row"><h3>First decisions</h3><small id="basis"></small></div>
+<div class="stats" id="rates"></div>
+<p id="frequent" class="muted"></p>
+<small>Each initial upload with a decision counts once, including resubmissions. Corrections and receipt rechecks are excluded.</small>
+</section></details>
+<section id=historyPanel hidden><div class="row pad"><h2>Invoice history</h2><div class=actions><input type=search placeholder="Invoice, supplier or PO" aria-label="Search invoices" id=find><select id=filter aria-label="Filter by status"><option value="">All decisions</option><option value="queue">Needs attention</option><option>Approved</option><option>Partial</option><option>Review</option><option>Rejected</option><option>Failed</option></select><button id=toggleFilters>Filters</button><button id=reset>Reset</button><button id=export>Export CSV</button></div></div><div id=filters class=actions hidden><select aria-label="Case owner" id=owner><option value="">All owners</option><option>Receiving</option><option>Supplier</option><option>Finance</option><option>Accounts payable</option><option>Procurement</option></select><select id=stage aria-label="Case state"><option value="">All states</option><option>Open</option><option>Awaiting response</option><option>Escalated</option><option>Resolved</option></select><select id=severity aria-label="Priority"><option value="">All priorities</option><option>Urgent</option><option>High</option><option>Normal</option></select><select id=age aria-label="Case age"><option value="">Any age</option><option value="24">24+ hours</option><option value="72">3+ days</option><option value="168">7+ days</option></select><select id=blocking aria-label="Blocking status"><option value="">All holds</option><option value="yes">Blocking</option><option value="no">Clarification only</option></select></div>
+<div id=table></div><div class=pad><small>Each row shows only the amount approved in that step. Click an invoice to see the details.</small></div></section></div></main>
+<script>
+const $=s=>document.getElementById(s),money=v=>v==null?'—':'₹'+Number(v).toLocaleString('en-IN',{minimumFractionDigits:Number.isInteger(Number(v))?0:2,maximumFractionDigits:2});
+const root=document.documentElement;
+function themeLabel(){ $('themeLabel').textContent=root.dataset.theme==='dark'?'Light mode':'Dark mode' }
+themeLabel();
+$('theme').onclick=()=>{
+ root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+ themeLabel();
+ try{localStorage.setItem('clearpo-theme',root.dataset.theme)}catch{}
+};
+async function requestDemo(...args){
+ const token=requestDemo.workspace;
+ if(token)args[1]={...args[1],headers:{...args[1]?.headers,'X-Workspace':token}};
+ let res;
+ try{res=await fetch(...args)}
+ catch(error){
+  if(location.hostname==='127.0.0.1'&&location.port==='8798'){
+   throw Object.assign(new Error('ClearPO could not reach the test server. Open Testing.command, keep Terminal open and reload this page.'),{offline:true})
+  }
+  throw error
+ }
+ if(res.headers.get('X-Workspace-Changed')==='1'){
+  const dialog=document.getElementById('changedWorkspace');
+  if(!dialog.open)dialog.showModal();
+  throw Error('The active case changed in another tab.')
+ }
+ const current=res.headers.get('X-Workspace');
+ if(current&&res.ok&&(args[0]==='/info'||args[0].startsWith('/trial/')))requestDemo.workspace=current;
+ if(res.headers.get('X-ClearPO-Expired')==='1'){
+   const dialog=document.getElementById('expired');
+   if(!dialog.open){dialog.oncancel=e=>e.preventDefault();dialog.showModal()}
+   throw new Error('Workspace expired')
+ }
+ return res
+}
+let records=[],hash='',busy=false,automaticGRN=false;
+function add(p,t,s='',cls=''){let e=document.createElement(t);e.className=cls;e.textContent=s;p.append(e);return e}
+function btn(p,s,fn,c=''){let b=add(p,'button',s,c);b.onclick=fn;return b}
+function page(name,title){$('notice').hidden=true;for(let k of ['record','intake','home'])$(k).hidden=k!==name;$('back').hidden=name==='home';$('newBtn').hidden=name!=='record';$('title').textContent=title;$('msg').textContent='';$('live').replaceChildren();scrollTo(0,0)}
+function stat(p,pairs){p.replaceChildren();for(let [key,v] of pairs){let d=add(p,'div');add(d,'small',key);add(d,'b',v)}}
+function table(p,heads,items,fn){const t=add(add(p,'div','','scroll'),'table'),h=add(add(t,'thead'),'tr');heads.forEach(x=>add(h,'th',x));const b=add(t,'tbody');for(const r of items){let tr=add(b,'tr');fn(r,x=>add(tr,'td',x))}}
+function details(p,title,data){const d=add(p,'details');add(d,'summary',title);add(d,'pre',JSON.stringify(data,null,2))}
+function attention(r){return !r.parent&&r.case?.state!=='Resolved'&&(['Open','Awaiting response','Escalated'].includes(r.case?.state)||['Review','Partial','Failed'].includes(r.status))&&!records.some(x=>(x.parent===r.id&&x.status==='Approved')||x.correction?.source_run===r.id)}
+function compactLab(value){
+ $('lab').classList.toggle('compact',value);$('toggleLab').hidden=!value
+}
+$('toggleLab').onclick=()=>compactLab(false);
+function caseUI(info){
+fieldNames=info.fields;
+ if(info.llm){$('modelstatus').hidden=false;$('modelstatus').textContent=(info.remote?'Groq · ':'Local AI matcher · ')+info.llm+' · suggestions on eligible reviews only'}
+ if(info.hosted){
+ document.querySelector('nav>span').textContent='Synthetic demo · Temporary history';
+ $('azstatus').textContent='This demo reads files on the server. Use sample PDFs only. Your history is temporary.';
+ }
+if(info.remote){
+ $('cloudChoice').hidden=false;
+ add($('samples'),'p','For AI suggestions, tick the box under Upload an invoice before choosing a sample. Try Different product wording.','muted')
+}
+if(info.azure){
+ $('azstatus').textContent=(info.hosted?'Sample PDFs only. History is temporary. ':'')+'The Azure option shares the full PDF with Microsoft only if details are unclear. It supports up to two pages.';
+ $('az').textContent='Check with Azure if needed';
+ $('az').hidden=false;$('az').onclick=()=>run('/azure',$('file').files[0])
+}
+
+ const sel=$('caseList'),cases=info.cases;
+ cases.forEach((c,i)=>add(sel,'option',String(i+1).padStart(2,'0')+' · '+c.title).value=i+1);
+ sel.value=sessionStorage.getItem('caseIndex')||1;
+ sel.onchange=()=>{const c=cases[sel.value-1];$('expect').textContent=[c.status,'Newly approved '+nativeMoney(c.clear,c.currency),c.held!=null?'Held '+nativeMoney(c.held,c.currency):'',c.prior?'Includes an earlier invoice':''].filter(Boolean).join(' · ');$('preview').href='/practice/'+c.file};
+ sel.onchange();
+ $('lab').hidden=!info.practice;
+ $('openLab').onclick=()=>{compactLab(false);$('lab').hidden=false;sel.focus()};
+ let practice=info.practice;
+ async function switchDB(i){
+ if(practice&&records.length&&!confirm('Leave this practice case? Its invoice, notes and receipt history will be removed. Your main workspace will be preserved.'))return false;
+ const res=await requestDemo('/trial/'+i,{method:'POST',headers:{'X-ClearPO':'demo'}});
+ if(!res.ok)throw Error();
+ practice=Number(i)>0;$('reset').click();$('record').replaceChildren();
+ await refresh();return true;
+ }
+ $('leave').onclick=async()=>{if(!await switchDB(0))return;$('lab').hidden=true;page('home','Invoice workspace')};
+ $('trial').onclick=async()=>{
+ const i=sel.value;
+ try{if(!await switchDB(i))return;sessionStorage.setItem('caseIndex',i);const pdf=await requestDemo('/practice/'+cases[i-1].file);
+ if(!pdf.ok)throw Error();
+ await run('/run',await pdf.blob())}
+ catch(e){$('msg').textContent=e.offline?e.message:'Could not open this test case. Reload the page and select the case again.'}
+ };
+}
+let filtered=[];
+const paths={
+ orders:'M6 4h12v17H6z M9 3h6v3H9z M9 11h6m-6 4h6',
+ receipts:'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',
+ vendors:'M3 21h18M5 21V4h10v17M15 10h4v11M8 8h3m-3 4h3m-3 4h3',
+ Approved:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M7 12l3 3 7-7',
+ Partial:'M12 2a10 10 0 1 0 10 10H12zM16 2.8A10 10 0 0 1 21.2 8H16z',
+ Review:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6M10 6v4m0 3v.2',
+ Rejected:'M8 2h8l6 6v8l-6 6H8l-6-6V8zM9 9l6 6m0-6-6 6',
+ Failed:'M12 3L2 21h20zM12 9v5m0 3v.1',
+ files:'M3 6h7l2 2h9v12H3zM5 3h8l2 2h4',
+ filter:'M3 6h18M6 12h12M9 18h6',
+ chart:'M3 4v16h18M8 16v-5m5 5V6m5 10V9',
+ invoice:'M5 3h10l4 4v14H5zM14 3v5h5M8 12h8m-8 4h6',
+ close:'M6 6l12 12M6 18L18 6'
+};
+function glyph(el,name){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','glyph');svg.setAttribute('aria-hidden','true');
+ path.setAttribute('d',paths[name]||paths.files);svg.append(path);el.prepend(svg);return el
+}
+const directory=$('directory'), labels={orders:'Purchase orders',receipts:'Goods receipts',vendors:'Vendor master'};
+let dataSet,activeType='orders',stack=[];
+function refButton(p,type,id,text=id){
+ return glyph(btn(p,text,()=>openDirectory(type,id),'ref'),type)
+}
+function person(id){return dataSet.vendors.find(x=>x.id===id)?.name||id}
+async function openDirectory(type='orders',id){
+ if(!directory.open){
+  stack=[];directory.showModal();$('directoryBody').textContent='Loading records…';
+  try{
+   const res=await requestDemo('/procurement',{cache:'no-store'});
+   if(!res.ok)throw Error();
+   dataSet=await res.json()
+  }catch{$('directoryBody').textContent='Records unavailable. Restart Review.command to load the updated workspace.';return}
+ }else stack.push([activeType,$('directoryBody').dataset.key,$('recordSearch')?.value]);
+ renderDirectory(type,id)
+}
+function renderDirectory(type,id,q=''){
+ activeType=type;
+ const body=$('directoryBody'),bar=$('directoryTabs');
+ body.replaceChildren();bar.replaceChildren();body.dataset.key=id||'';
+ for(const [k,label] of Object.entries(labels)){
+  const tab=glyph(btn(bar,label+' · '+dataSet[k].length,()=>{stack=[];renderDirectory(k)}),k);
+  tab.setAttribute('aria-pressed',String(k===type))
+ }
+ const all=dataSet[type],record=all.find(v=>v.id===id);
+ if(id){
+  btn(body,stack.length?'← Back':'← All '+labels[type].toLowerCase(),()=>renderDirectory(...(stack.pop()||[type])),'link');
+  if(!record){add(body,'p','No matching record for '+id+' in these records.');return}
+  const x=record,heading=add(body,'div','','row heading');
+  glyph(add(heading,'h2',x.name||id),type);
+  add(heading,'span',x.status,'badge '+(['active','posted','open'].includes(x.status)?'Approved':'Review'));
+  if(type==='orders'){
+   refButton(body,'vendors',x.vendor,person(x.vendor));
+   add(body,'p','PO limit '+nativeMoney(x.limit_paise/100,x.currency)+'  ·  Tax '+x.tax+'  ·  Charges '+x.charges,'muted');
+   table(body,['Item','Unit price','Ordered','Received','Committed','Billable'],x.lines,(l,td)=>[l.name,nativeMoney(l.price,x.currency),l.ordered,l.received,l.prior,l.available].forEach(td));
+   add(body,'p','Committed units include approvals, reservations and payments. Billable units are the ones you can still invoice.','muted');
+   add(body,'h3','Linked goods receipts');
+   const receipts=dataSet.receipts.filter(z=>z.po===id);
+   if(!receipts.length)add(body,'p','No receipts recorded.');
+   const links=add(body,'div','','actions');for(const z of receipts)refButton(links,'receipts',z.id,z.id+' · '+z.status)
+  }else if(type==='receipts'){
+   refButton(body,'orders',x.po);add(body,'p','Receipt date · '+x.posted_on,'muted');
+   table(body,['PO line','Product','Item','Units received'],x.lines,(l,td)=>[l.line,l.product,l.name,l.qty].forEach(td))
+  }else{
+   add(body,'p','Vendor ID · '+x.id,'muted');
+   table(body,['Vendor SKU','Product ID','Item'],x.skus,(l,td)=>[l.sku,l.product,l.name].forEach(td));
+   add(body,'h3','Purchase orders');const links=add(body,'div','','actions');
+   for(const z of dataSet.orders.filter(o=>o.vendor===id))refButton(links,'orders',z.id)
+  }
+ }else{
+  const input=add(body,'input');input.type='search';input.id='recordSearch';input.placeholder='Search records by ID, supplier or item';input.setAttribute('aria-label',input.placeholder);input.value=q;
+  const pane=add(body,'div');
+  function list(){
+   pane.replaceChildren();
+   const matches=all.filter(x=>[x.id,x.name,x.po,x.vendor,person(x.vendor||dataSet.orders.find(o=>o.id===x.po)?.vendor),...((x.lines||x.skus||[]).flatMap(l=>[l.product,l.sku,l.name]))].join(' ').toLowerCase().includes(input.value.toLowerCase().trim()));
+   if(!matches.length){add(pane,'p','No matching records. Try a different ID or supplier.');return}
+   const heads={orders:['Order','Supplier','Status','PO limit'],receipts:['Receipt','Order','Date','Status'],vendors:['Supplier','Vendor ID','Mapped SKUs','Status']};
+   table(pane,heads[type],matches,(x,td)=>{
+    refButton(td(),type,x.id,x.name||x.id);
+    if(type==='orders'){refButton(td(),'vendors',x.vendor,person(x.vendor));td(x.status);td(nativeMoney(x.limit_paise/100,x.currency))}
+    else if(type==='receipts'){refButton(td(),'orders',x.po);td(x.posted_on);td(x.status)}
+    else{td(x.id);td(x.skus.length);td(x.status)}
+   })
+  }
+  input.oninput=list;list()
+ }
+ directory.scrollTop=0
+}
+$('closeDirectory').onclick=()=>directory.close();
+$('procurement').onclick=()=>openDirectory();
+glyph($('procurement'),'files');glyph($('queue'),'Review');glyph($('try'),'invoice');glyph($('openLab'),'chart');
+function scanReview(r){
+ return r.editable && r.reason.startsWith('INV-001') && r.pages?.[0]?.kind==='scan' && !r.pages[0].ocr_consensus && !r.correction && !r.issues?.length && !Object.values(r.states||{}).includes('missing')
+}
+const guidance={
+ 'AUTH-001':['Approval limit','The invoice exceeds the automatic approval limit. Please refer it to Finance for authorisation.'],
+ 'TIME-001':['Invoice timing','Similar invoices were issued close together. Please confirm with the supplier that each covers a separate delivery.'],
+ 'VEN-002':['Supplier details','The supplier identifiers do not agree. Please verify them against the supplier record.'],
+ 'TERM-001':['Payment terms','The payment terms differ from the order. Please confirm the agreed terms with Procurement.'],
+ 'ROUND-001':['Rounding','The difference is too large to be a rounding error. Check the prices and totals.'],
+ 'SPLIT-001':['Partial clearance','The invoice cannot be split safely. Please check the contract and any shared charges before releasing the balance.'],
+ 'FIX-001':['Verification','The reviewer has verified the information against the supporting documents.'],
+ 'DOC-001':['Document check','The document could not be verified in full. Please compare the extracted information with the original or request a clearer copy.'],
+ 'INV-001':['Invoice details','Some required invoice details are missing or could not be verified. Please check the highlighted fields against the original invoice.'],
+ 'VEN-001':['Supplier status','An active supplier record could not be confirmed. Please verify the supplier with Procurement.'],
+ 'INV-002':['Duplicate invoice','This invoice has already been recorded. No additional amount has been approved.'],
+ 'INV-003':['Invoice history','An earlier invoice has different details. Open it in history and check what changed.'],
+ 'PO-002':['Purchase order','An open purchase order for this supplier could not be verified. Please confirm the order number and its status.'],
+ 'PO-003':['Order reference','The invoice could not be linked to a single purchase order. Please confirm the correct order using the supplier or buyer records.'],
+ 'FX-001':['Currency','The invoice currency or exchange rate could not be verified. Please check the contract and the treasury rate for the invoice date.'],
+ 'MAT-001':['Product details','The invoiced product could not be linked to one order line. Please verify the model and any product code against the order.'],
+ 'MAT-002':['Bundle contents','Please verify each component, its price and the quantities received against the purchase order.'],
+ 'GRN-001':['Missing receipt','No confirmed goods receipt is available for the affected items. Please verify the quantity delivered with Receiving.'],
+ 'GRN-002':['Receipt balance','The remaining quantity is not covered by available receipts. Please check previous invoices and confirm any additional deliveries.'],
+ 'FIN-001':['Unit price','The invoiced price could not be verified against the agreed price. Please obtain confirmation of any approved price change.'],
+ 'FIN-002':['Invoice calculations','The amounts do not add up. Please check the quantities, unit prices, charges and total.'],
+ 'FIN-003':['Order balance','The cumulative invoice amount exceeds the authorised order value. Please review earlier invoices and approved amendments.'],
+ 'FIN-004':['Lower price','The invoiced price is below the agreed price. Please verify the reason with the supplier before approval.'],
+ 'FIN-005':['Additional charges','The additional charges could not be verified against the contract. Please request a breakdown from the supplier.'],
+ 'TAX-001':['Tax calculation','The tax on the invoice does not match the order. Please verify the applicable rate and whether tax is included.'],
+ 'PAY-001':['Approved','The approved amount is supported by the purchase order and confirmed goods receipts.']
+};
+function units(n){return n+(n===1?' unit':' units')}
+function receiptError(max,q,name){
+ if(Number.isInteger(q)&&q>=1&&q<=max)return '';
+ if(max===1)return 'Only one unit of '+name+' still needs a receipt. Enter 1 if it has arrived.';
+ if(q>max)return 'Only '+units(max)+' of '+name+' still need receipts. Enter a quantity from 1 to '+max+'.';
+ return 'Enter a whole number from 1 to '+max+'.'
+}
+function receiptHint(max,q){
+ if(!Number.isInteger(q)||q<1||q>max)return max===1?'Enter 1 when the final unit arrives.':'Enter the number of new units received, up to '+max+'.';
+ const left=max-q;
+ if(!left)return 'This receipt will cover the remaining quantity for this item.';
+ return 'After this delivery, '+units(left)+' will still need a receipt.'
+}
+function wholeLine(r){
+ return r.status==='Partial'&&r.lines?.find(l=>l.available>0&&l.eligible===0&&l.billed>l.available)
+}
+function decisionText(r){
+ const rows=r.fields.rows||[];
+ if(r.reason.startsWith('FIN-001')){
+  const diff=r.events?.find(e=>e.policy==='FIN-001'&&e.state==='failed'&&e.evidence?.expected!=null&&e.evidence?.observed!=null)?.evidence;
+  if(diff){
+   const fmt=n=>nativeMoney(n,r.fields.Currency),delta=Math.round((Number(diff.observed)-Number(diff.expected))*100)/100;
+   const name=r.lines.find(l=>l.id===diff.line)?.name||diff.line;
+   if(delta>0)return 'The supplier billed '+fmt(diff.observed)+' per unit for '+name+'. The agreed price is '+fmt(diff.expected)+', a difference of '+fmt(delta)+' per unit. Please request a corrected invoice or confirmation of an authorised price change.'
+  }
+ }
+ if(r.reason.startsWith('FIN-004')){
+  const line=r.lines?.find(l=>Number(l.billed_price)<Number(l.price)&&!l.tax_rate);
+  if(line)return 'The supplier billed '+nativeMoney(line.billed_price,r.fields.Currency)+' for each '+line.name+'. The order lists '+nativeMoney(line.price,r.fields.Currency)+' per unit. Please verify the difference with the supplier before approval.'
+ }
+ if(r.reason.startsWith('MAT-001')){
+  if(rows.length===1&&rows[0].sku)return 'The product and item code '+rows[0].sku+' could not be matched together. Please confirm the supplier’s item code against the purchase order.';
+  if(new Set(rows.map(x=>x.item)).size<rows.length)return 'The same product appears on multiple invoice lines. Please check whether the quantities overlap before approving the invoice.';
+ }
+ if(r.reason.startsWith('FX-001')&&r.issues?.some(x=>x.includes('Currency')))return 'The invoice contains conflicting currency information. Please obtain the correct currency from the supplier.';
+ if(r.reason.startsWith('INV-001')){
+  const missing=Object.entries(r.states||{}).filter(([k,v])=>v==='missing'&&k!=='PO').map(([k])=>({Invoice:'invoice number',Date:'invoice date','Total INR':'invoice total',Tax:'tax amount',rows:'item details'})[k]||k);
+  if(missing.length)return 'We couldn’t find the '+missing.join(', ')+'. Check the PDF. If the details are missing, ask the supplier for a complete copy.'
+ }
+ const x=r.manual_product;
+ if(x)return 'The invoice lists '+x.source+', but '+x.po+' lists '+x.match+'.';
+ return guidance[r.reason.split(' · ')[0]]?.[1]||'Please review the invoice and its supporting documents before proceeding.'
+}
+function confirmationBox(panel,r,x,kit,manual=false){
+ if(kit)return positiveBox(panel,r,x,kit,manual);
+ if(r.dispute){
+  add(panel,'b','Different products confirmed · Invoice on hold');
+  add(panel,'p',r.dispute.note);
+  add(panel,'small','This case is assigned to '+r.case.owner+'. No payment has been authorised.');
+  const retry=add(panel,'details');add(retry,'summary','Check the model again');
+  add(retry,'p','Only reconsider this finding if a new source confirms the models are equivalent.');
+  positiveBox(retry,r,x,false,manual);return
+ }
+ const options=add(panel,'fieldset','','identityChoice');
+ add(options,'legend','Do both descriptions refer to the same product?');
+ const body=add(panel,'div');
+ for(const [value,label] of [['same','Same product'],['different','Different products'],['unknown','Still unsure']]){
+  const l=add(options,'label'),input=add(l,'input');input.type='radio';input.name='model-'+r.id+'-'+x.choice;input.value=value;l.append(label);
+  input.onchange=()=>{
+   body.replaceChildren();
+   if(value==='same')return positiveBox(body,r,x,false,manual);
+   if(value==='unknown'){add(body,'p','The invoice remains on hold. Open Manage case below to draft a request for supporting documents.');return}
+   add(body,'p','The invoice will remain on hold. This workspace will assign the case to Procurement in Needs attention. No message will be sent.');
+   const ref=fieldInput(body,'Evidence of the difference','');ref.maxLength=350;ref.placeholder='Delivery note reference and model received';
+   const msg=add(body,'p');msg.setAttribute('role','status');
+   const save=btn(body,'Record mismatch & escalate',async()=>{
+    if(ref.value.trim().length<3){msg.textContent='Enter the evidence you checked before escalating.';ref.focus();return}
+    save.disabled=true;
+    try{
+     const res=await requestDemo('/action',{method:'POST',headers:{'X-ClearPO':'demo'},body:JSON.stringify({run:r.id,choice:x.choice,different_product:true,evidence:ref.value.trim()})});
+     if(!res.ok)throw Error();
+     await refresh();show(records.find(a=>a.id===r.id))
+    }catch{msg.textContent='Unable to confirm the update. Check the case history before retrying.';save.disabled=false}
+   },'primary')
+  }
+ }
+}
+function positiveBox(panel,r,x,kit,manual){
+ const why=fieldInput(panel,kit?'Source of bundle confirmation':'Source of product confirmation','');
+ why.maxLength=350;
+ why.placeholder=kit?'Packing list number and components':'Document reference and matching model';
+ add(panel,'p',manual?'Record the supplier or manufacturer reference explaining why these model numbers identify the same product. If the goods differ, leave the invoice on hold.':kit?'Use a supplier packing list with every model and quantity.':'Use a catalogue, delivery note or order acknowledgement that links both names to the same model.','muted');
+ const label=add(panel,'label'),ok=add(label,'input');ok.type='checkbox';
+ label.append(kit?' I verified the complete component list against supplier evidence.':manual?' I verified that '+x.source+' and '+x.match+' refer to the same delivered product.':' I verified the product and model against the order.');
+ const msg=add(panel,'p');msg.setAttribute('role','status');
+ btn(panel,kit?'Confirm components & recheck':'Confirm product & recheck',()=>{
+ if(!ok.checked||why.value.trim().length<(manual?10:3)){msg.textContent='Please enter the supporting document reference and confirm your verification.';return}
+ if(r.dispute&&why.value.trim()===r.dispute.evidence){msg.textContent='Please cite new evidence for the revised finding.';return}
+ run('/correct',JSON.stringify({run:r.id,reconsider:!!r.dispute,bundle:kit,manual_model:manual,value:kit?x.match:x.choice,reason:why.value.trim(),verified:true}))
+ },'primary')
+}
+function decision(p,r,local,latest,route){
+ const balance=latest||r;
+ const f=r.fields,k=balance.status,hold=Number(balance.held||0),check=balance.reason.split(' · ')[0];
+ const titles={Approved:r.parent?'Balance cleared':'Invoice approved',Partial:'Partially approved',Review:'Review required',Rejected:check==='INV-002'?'Duplicate rejected':'Invoice rejected',Failed:'Processing interrupted'};
+ const card=add(p,'section','','decision tone'+k),top=add(card,'div','','verdict');
+ glyph(add(top,'div','','symbol'),k);
+ const info=add(top,'div');
+ add(info,'small',f.Vendor||'Unknown supplier');
+ add(info,'h2',latest?titles[k]:r.case?.resolved_by?'Original decision':titles[k]||k);
+ const summary={Approved:Number(r.clarification)>0?'The full invoice amount has been approved.':r.already_released?'Already released. No additional clearance.':'All required checks passed.',Partial:local(hold)+' awaits receipt confirmation.',Review:r.case?.action||'Check the flagged evidence.',Rejected:r.original?'Already recorded. No additional amount cleared.':'No additional amount has been approved.',Failed:'Check the execution log before retrying.'};
+ if(check==='MAT-002')summary.Review=r.candidates?.length?'Confirm which components were supplied before clearing this bundle.':'Check the component prices, quantities and receipts against the order.';
+ if(check==='FIN-001')summary.Review='The invoiced unit price differs from the order.';
+ if(check==='MAT-001')summary.Review='The product details require verification.';
+ if(check==='GRN-001')summary.Review='No confirmed goods receipt is on file for the affected items.';
+ if(scanReview(balance))summary.Review='Check the scanned invoice against the extracted values.';
+ const subtitle=add(info,'div',latest?summary[k]:r.case?.resolved_by?'A later decision supersedes this review.':summary[k],'subtext');
+ const amounts=add(card,'div','','totals');
+ for(const [label,v] of [[r.fx&&r.fx.currency!==f.Currency?'Order equivalent':'Invoice total',f['Total INR']],latest?['Cleared to date',balance.cumulative]:['Newly cleared',r.approved],['On hold',balance.held]]){
+  if(v==null)continue;
+  const unit=add(amounts,'div');add(unit,'small',label);add(unit,'strong',local(v))
+ }
+ if(k==='Partial'&&!r.case?.resolved_by){
+  const meter=add(card,'div','','meter');
+  add(meter,'div').style.width=100*Number(balance.cumulative)/(Number(balance.cumulative)+hold)+'%';
+ }
+ const reason=add(card,'div','','policy');
+ route.bar=reason;
+ let message=decisionText(balance);
+ if(r.outstanding?.some(x=>x.pending>x.available+x.maximum)){
+  subtitle.textContent='The invoice exceeds the remaining order quantity.';
+  message='Please ask Procurement to verify the excess quantity. Only units covered by the order and verified receipts can be approved.'
+ }else if(r.case?.resolved_by&&!latest){message='This record shows the original decision. Open the linked decision to see the current outcome.'}
+ else if(Number(balance.clarification)>0){
+  const gap=local(balance.clarification);
+  message=r.case?.state==='Resolved'?'The price difference of '+gap+' has been reviewed. No further action is required.':'The supplier billed '+gap+' less than the agreed price. Please confirm the reason with the supplier and record their response in Manage case.';
+ }else if(wholeLine(balance)){
+  const l=wholeLine(balance);
+  subtitle.textContent='Only complete order lines can be approved for this purchase.';
+  message=local(balance.approved)+' has been approved. The remaining '+local(hold)+' covers '+units(l.billed)+' of '+l.name+'. This line can be approved once all units have been received.';
+ }else if(r.dispute){
+  subtitle.textContent='The reviewer confirmed that the products differ.';
+  message='The invoice remains on hold. '+r.case.owner+' is responsible for follow-up. See the evidence below.';
+ }else if(balance.manual_product){
+  subtitle.textContent=message;
+  message='The unit prices agree. Please confirm that both model numbers identify the same product before approving this invoice.';
+ }else if(check==='SPLIT-001'&&r.receipt_hold){
+  subtitle.textContent='This purchase order requires the entire delivery before approval.';
+  const missing=(r.outstanding||[]).filter(x=>x.maximum>0).map(x=>units(x.maximum)+' of '+x.name);
+  message=missing.length?'The full invoice amount of '+local(hold)+' remains on hold. Please confirm receipt of '+missing.join(' and ')+' when the delivery arrives.':'Please recheck the recorded receipts to confirm the delivery is complete.';
+ }
+ else if(check==='GRN-001'&&r.outstanding?.length)message='Please record only the units that Receiving has verified. ClearPO will create a goods receipt and recheck the invoice.';
+ else if(scanReview(balance))message='The scan could not be verified automatically. Please compare the readings with the original PDF and confirm or correct them below.';
+ else if(check==='AUTH-001'&&r.authority)message='The invoice exceeds the automatic approval limit of '+money(r.authority)+'. Please refer it to Finance for authorisation.';
+ else if(k==='Failed')message='The invoice could not be processed. Please check the source document and try again.';
+ if(k==='Approved'&&!Number(balance.clarification)&&(latest||!r.case?.resolved_by)){
+  subtitle.textContent=r.parent?'All remaining items are now approved.':r.already_released?'Already approved. No new amount was added.':'The invoice matches the order and delivery records.'
+ }else{
+  if(k==='Review'&&!latest&&!r.case?.resolved_by&&subtitle.textContent===r.case?.action)subtitle.textContent=guidance[check]?.[0]||'Check the invoice details';
+  if(k==='Partial'&&check==='GRN-002'&&!wholeLine(balance)&&!r.case?.resolved_by){
+   const missing=(r.outstanding||[]).filter(x=>x.maximum>0).map(x=>x.name+' × '+x.maximum);
+   if(missing.length&&!r.outstanding.some(x=>x.pending>x.available+x.maximum)){
+    subtitle.textContent='Waiting for delivery records';
+    message='Missing from the delivery records: '+missing.join(', ')+'. Only add items that have arrived.'
+   }
+  }
+  if(k==='Review'&&balance.manual_product&&!r.dispute&&!r.case?.resolved_by)message='Both models cost the same. Check the delivery note or supplier records to see which one arrived.';
+  if(k==='Approved'&&Number(balance.clarification)>0&&r.case?.state!=='Resolved')subtitle.textContent='Approved in full. One price question remains.';
+  if(message!==subtitle.textContent)add(reason,'span',message)
+ }
+ const lines=balance.lines||[], ids=new Set(lines.flatMap(l=>(l.grns||[]).map(g=>g.receipt)));
+ const po=lines[0]?.po||f.PO;
+ if(!po&&!lines.length&&!r.candidates?.some(c=>c.po))return;
+ const block=add(p,'section','','comparison'),head=add(block,'div','','row pad');
+ glyph(add(head,'h2',lines.length?'Three-way match':'Order references'),lines.length?'chart':'orders');
+ const refs=add(head,'div','','actions');
+ if(po)refButton(refs,'orders',po);
+ for(const id of ids)refButton(refs,'receipts',id);
+ for(const c of r.candidates||[])if(c.po)refButton(refs,'orders',c.po);
+ if(!lines.length)return;
+ const ordered=[...lines].sort((a,b)=>Number(b.held>0)-Number(a.held>0));
+ table(block,['Item','Billed','Ordered','Received','Already used',latest?'Last approved':'Approved now','Outcome'],ordered,(l,td)=>{
+  const left=l.billed-(l.already||0)-l.allocated, tone=['Review','Rejected','Failed'].includes(k)?k:left?'Partial':'Approved';
+  const item=td();add(item,'b',l.name);if(l.matched_alias)add(item,'small',l.matched_alias+' · Supplier synonym, same model');add(item,'small',l.id+' · '+local(l.billed_price)+' each');
+  if(tone==='Partial')item.parentElement.classList.add('focusline');
+  [l.billed,l.ordered,l.grns?.length?l.received:'—',l.prior,l.allocated].forEach((v,i)=>{td(v).dataset.key=['Billed','Ordered','Received','Already used',latest?'Last approved':'Approved'][i]});
+  const result=td();
+  if(balance.receipt_hold&&l.available>=l.billed){add(result,'span','Received · held with invoice','badge Review');return}
+  glyph(add(result,'span',tone==='Approved'?'Matched':tone==='Partial'?left+' held':tone,'badge '+tone),tone);
+  if(l.held>0)add(result,'small',local(l.held))
+ });
+ add(block,'div','Already used counts units set aside for earlier invoices. Select an order or receipt above to see the latest numbers.','caption')
+}
+
+glyph($('toggleFilters'),'filter');
+$('toggleFilters').onclick=()=>{$('filters').hidden=!$('filters').hidden;$('toggleFilters').setAttribute('aria-expanded',String(!$('filters').hidden))};
+function historyView(){
+ const q=$('find').value.toLowerCase(),s=$('filter').value;
+ let list=records.filter(r=>(!$("owner").value||r.case?.owner===$("owner").value)&&(!$("stage").value||r.case?.state===$("stage").value)&&(s==='queue'?attention(r):!s||r.status===s)&&[r.fields.Invoice,r.fields.Vendor,r.fields.PO,lastNote(r)?.note].join(' ').toLowerCase().includes(q))
+ if($('severity').value)list=list.filter(r=>r.case?.owner&&(r.case.priority||'Normal')===$('severity').value);
+ if($('age').value)list=list.filter(r=>Date.now()-Date.parse(r.at)>=Number($('age').value)*3600000);
+ if($('blocking').value)list=list.filter(r=>attention(r)&&r.case?.blocking===($('blocking').value==='yes'));
+ if(s==='queue'){
+ const rank=r=>(r.case?.blocking?0:3)+({Urgent:0,High:1,Normal:2})[r.case?.priority||'Normal'];
+ list.sort((a,b)=>rank(a)-rank(b)||Date.parse(a.at)-Date.parse(b.at));
+ }
+ filtered=list;$('export').disabled=!list.length;const p=$('table');p.replaceChildren();
+ if(!list.length){add(p,'div',records.length?'No invoices match these filters.':'Choose a sample invoice or upload a PDF to start your history.','empty');return}
+ table(p,['Invoice','Supplier','Order','Decision','Case','Owner','Checked at','Cleared'],list,(r,td)=>{
+ btn(td(),r.fields.Invoice||'Invoice ID missing',()=>show(r));td(r.fields.Vendor||'—');td(r.fields.PO||'—');glyph(add(td(),'span',isUnchangedCheck(r)?'No change':r.status,'badge '+(isUnchangedCheck(r)?'Partial':r.status)),isUnchangedCheck(r)?'Partial':r.status);const statusCell=td((r.case?.resolved_by&&records.some(y=>y.correction?.source_run===r.id)?'Checked again':r.case?.state||'—')+(attention(r)?' · '+(r.case.priority||'Normal'):''));
+ if(attention(r))add(statusCell,'small',r.case.blocking?'Approval blocked':'Follow-up only');
+ const saved=lastNote(r);
+ if(saved){
+ const preview=add(statusCell,'details','','queueNote');add(preview,'summary','Saved note');
+ add(preview,'div',saved.note);
+ if(s==='queue')preview.open=true
+ }
+ td(r.case?.owner||'—');td(new Date(r.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}));td(nativeMoney(r.approved,r.fields.Currency))})
+}
+function decisionSummary(runs){
+ const first=runs.filter(r=>!r.parent&&!r.correction&&['Approved','Partial','Review','Rejected'].includes(r.status));
+ const counts={}, reasons=new Map();
+ for(const r of first){
+   counts[r.status]=(counts[r.status]||0)+1;
+   if(r.status==='Approved')continue;
+   const rule=r.reason?.split(' · ')[0]||'Other';
+   reasons.set(rule,(reasons.get(rule)||0)+1)
+ }
+ return {total:first.length,counts,top:[...reasons].sort((a,b)=>b[1]-a[1]).slice(0,3)}
+}
+function updateInsights(){
+ const {total,counts,top}=decisionSummary(records);
+ $('insights').hidden=!total;
+ if(!total)return;
+ $('basis').textContent=total+(total===1?' initial upload':' initial uploads');
+ stat($('rates'),['Approved','Partial','Review','Rejected'].map(k=>[k,Number(((counts[k]||0)*100/total).toFixed(1))+'%']));
+ $('frequent').textContent=top.length?'Most frequent exceptions · '+top.map(([k,n])=>(guidance[k]?.[0]||'Other')+' × '+n).join('   /   '):'No exceptions on initial uploads.'
+}
+async function refresh(){
+ records=await(await requestDemo('/history')).json();updateInsights();
+ const count=records.filter(attention).length;
+ $('historyPanel').hidden=!records.length;
+ $('queue').hidden=!count;
+ $('homeHint').textContent=count?'Open the list to see what is on hold and what to check next.':records.length?'You can check another invoice or open a previous result below.':'Choose a sample or upload a test PDF. ClearPO checks what you ordered, what arrived and what the supplier billed.';
+ $('summary').textContent=count?count+' '+(count===1?'invoice needs':'invoices need')+' attention':records.length?'You’re all caught up':'Check your first invoice';
+ $('queue').textContent='Needs attention ('+count+')';glyph($('queue'),'Review');
+ stat($('stats'),[['Checks',records.length],['Approved checks',records.filter(r=>r.status==='Approved').length],['Needs attention',count],['Total cleared',money(records.reduce((n,r)=>n+Number(r.approved_inr??r.approved),0))]]);historyView()
+}
+function requestCopy(panel){
+ const box=add(panel,'details');
+ add(box,'summary','Request a clearer invoice');
+ add(box,'p','Copy this message into your reply to the supplier. ClearPO does not send it.');
+ const msg=add(box,'textarea');
+ msg.readOnly=true;msg.rows=4;msg.setAttribute('aria-label','Message to supplier');
+ msg.value='Hello, we could not verify all the details on the invoice you sent. Could you please resend the original PDF or a sharp, evenly lit scan showing all four corners of each page? Please include the full item list and total. Thank you.';
+ const copy=btn(box,'Copy message',async()=>{
+ try{await navigator.clipboard.writeText(msg.value);copy.textContent='Copied'}
+ catch{msg.focus();msg.select();copy.textContent='Select Copy from your browser menu'}
+ });
+ return box
+}
+function blocked(kind){
+ page('intake','New invoice');
+ const p=$('notice');p.replaceChildren();p.hidden=false;
+ const [title,message]=({
+ unrelated:['This doesn’t look like an invoice','Choose a supplier invoice with billing details.'],
+ order:['This looks like a purchase order','Upload the invoice issued against this order.'],
+ receipt:['This looks like a receipt or delivery note','Choose the supplier invoice for this delivery.'],
+ unreadable:['We couldn’t read this PDF','Try a clear, unlocked PDF with 1–5 pages.'],
+ uncertain:['We couldn’t confirm the document type','Check the original manually, then upload a complete supplier invoice.']
+ })[kind];
+ glyph(add(p,'h2',title),'Failed');add(p,'p',message+' No file was saved or added to the review queue.');
+ if(['unreadable','uncertain'].includes(kind))requestCopy(p);
+ btn(p,'Choose another PDF',()=> $('file').click(),'primary')
+}
+$('queue').onclick=()=>{$('reset').click(); $('find').value='';$('filter').value='queue';historyView();$('filter').focus()};
+$('severity').onchange=$('age').onchange=$('blocking').onchange=$('owner').onchange=$('stage').onchange=historyView;$('reset').onclick=()=>{$('severity').value=$('age').value=$('blocking').value='';$('owner').value=$('stage').value='';$('find').value='';$('filter').value='';historyView()};
+$('try').onclick=()=>{page('intake','New invoice');$('samples').querySelector('button')?.focus()};
+$('help').onclick=()=>{$('guide').hidden=!$('guide').hidden;$('help').setAttribute('aria-expanded',String(!$('guide').hidden))};
+$('closeGuide').onclick=()=>{$('help').click();$('help').focus()};
+$('export').onclick=()=>{
+ const rows=[['Run','Invoice','Supplier','Order','Decision','Time','Currency','Cleared native','Cleared INR','Case','Owner','Priority','Policy'],...filtered.map(r=>[r.id,r.fields.Invoice,r.fields.Vendor,r.fields.PO,r.status,r.at,r.fields.Currency,r.approved,r.approved_inr??r.approved,r.case?.state,r.case?.owner,r.case?.priority,r.reason])];
+ const csv=rows.map(row=>row.map(v=>{let x=String(v??'');return '"'+(/^\s*[=+@-]/.test(x)?"'":"")+x.replaceAll('"','""')+'"'}).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv'}));a.download='ClearPO-runs.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+let fieldNames=[];
+function choices(p,label,options,current){
+ const l=add(p,'label',label+' '),sel=add(l,'select');
+ for(const o of options)add(sel,'option',o);
+ if(options.includes(current))sel.value=current;
+ return sel
+}
+function fieldInput(p,k,v){
+ const l=add(p,'label',k==='Total INR'?'Invoice total':k),i=add(l,'input');
+ i.value=v??'';i.autocomplete='off';return i
+}
+function correctionPanel(p,r){
+ if(scanReview(r)&&!r.draft?.conflicts?.length&&!r.draft?.withheld?.length&&!Object.keys(r.draft?.added||{}).length){
+ const panel=add(p,'div','','note');
+ add(panel,'b','Do all values match the scan?');
+ add(panel,'p','Check the invoice number, date, order, buyer, supplier, currency, every item, tax, fees and total. Use the editor below for differences.');
+ const ok=add(add(panel,'label'),'input');ok.type='checkbox';ok.parentElement.append(' I verified all fields against the original PDF.');
+ const confirmScan=btn(panel,'Confirm unchanged & recheck',()=>{if(ok.checked)run('/correct',JSON.stringify({edit:true,run:r.id,verified:true,value:r.fields,reason:'All extracted values verified against the original scanned invoice. No edits.'}))},'primary');
+ confirmScan.disabled=true;ok.onchange=()=>confirmScan.disabled=!ok.checked
+ }
+ const d=add(p,'details');add(d,'summary','Verify and correct fields');
+ add(d,'p','Compare every value and line with the original. Leave genuinely missing fields unresolved and request a replacement.');
+ if(r.draft?.added?.PO||r.draft?.added?.Invoice)add(d,'p','A client reference or voucher ID may identify a different document. Confirm the invoice and order numbers independently before saving.');
+ const f={...(r.draft?.fields??r.fields)},values={},grid=add(d,'div','','editgrid');
+ for(const k of fieldNames)values[k]=fieldInput(grid,k,f[k]);
+ for(const x of r.semantic?.results||[]){
+ if(x.kind!=='field'||!x.match||!values[x.match]||f[x.match])continue;
+ btn(d,'Copy suggested '+x.match+' · '+x.value,()=>{
+ if(!values[x.match].value)values[x.match].value=x.value
+ },'link')
+ }
+ const rows=add(d,'div'),entries=[];
+ function newLine(data={}){
+ const line=add(rows,'div','','editgrid'),fields={};
+ for(const k of ['item','sku','quantity','price','amount'])fields[k]=fieldInput(line,k,data[k]);
+ const entry={line,fields};entries.push(entry);
+ btn(line,'Remove line',()=>line.remove())
+ }
+ for(const row of f.rows||[])newLine(row);
+ btn(d,'Add line',()=>newLine());
+ const reason=fieldInput(d,'Correction reason and source','');
+ const l=add(d,'label'),ok=add(l,'input');ok.type='checkbox';l.append(' I verified all fields, taxes, fees and lines against the PDF.');
+ const err=add(d,'p');
+ btn(d,'Save correction & recheck',()=>{
+ const read=obj=>Object.fromEntries(Object.entries(obj).filter(([k,i])=>i.value!=='').map(([k,i])=>[k,i.value]));
+ const value=read(values);value.rows=entries.filter(e=>e.line.isConnected).map(e=>read(e.fields));
+ if(!ok.checked||reason.value.trim().length<3||!value.rows.length||['Invoice','Vendor','Currency','Date','Tax','Charges','Total INR'].some(k=>!value[k])){err.textContent='Verify all required fields, at least one line and the reason.';return}
+ run('/correct',JSON.stringify({edit:true,run:r.id,verified:true,value,reason:reason.value}))
+ },'primary')
+}
+function lastNote(r){return (r.actions||[]).slice().reverse().find(a=>a.note&&!a.receipt)}
+function requestText(r,owner){
+ const f=r.fields, money=v=>nativeMoney(v,f.Currency);
+ const current=records.find(x=>x.parent===r.id&&['Approved','Partial'].includes(x.status))||r;
+ const context=[f.Invoice||'Invoice number missing',f.Vendor,f.PO].filter(Boolean).join(' · ');
+ if(Number(r.clarification)>0)return [context,'The invoice total of '+money(f['Total INR'])+' is '+money(r.clarification)+' below the agreed amount for these items.',owner==='Supplier'?'Could you confirm the reason for this difference and provide any applicable discount reference?':'Please confirm the reason for the difference with the supplier and record their response.'].join('\n');
+ const excess=(r.outstanding||[]).filter(x=>x.pending>x.maximum+x.available);
+ if(excess.length)return [context,excess.map(x=>x.name+' · '+units(x.pending-x.maximum-x.available)+' above the remaining order quantity.').join(' '),'Please confirm whether the order should be amended or a credit issued.'].join('\n');
+ const affected=(r.outstanding||[]).filter(x=>x.maximum>0).map(x=>{
+  const billed=r.lines.filter(l=>l.id===x.line).reduce((n,l)=>n+l.billed,0);
+  return x.name+' ('+x.line+'): '+billed+' billed, '+(billed-x.pending)+' cleared, '+x.pending+' on hold. Receipts are missing for '+units(x.maximum)+'.'
+ });
+ const items=(f.rows||[]).map(x=>x.quantity+' × '+x.item+' at '+money(x.price)).join(', ');
+ const why=decisionText(r);
+ const missing=Object.entries(r.states||{}).filter(([k,v])=>v==='missing').map(([k])=>k).join(', ');
+ const issue=affected.length?affected.join(' '):[items,why,missing?'Missing: '+missing:''].filter(Boolean).join('. ');
+ const ask=r.dispute?'Please investigate the confirmed product discrepancy and obtain the correct invoice or order.':r.manual_product?'Please confirm the delivered model against the packing list and order. If the invoice is incorrect, please provide a corrected invoice.':affected.length?(owner==='Supplier'?'Please share the delivery dates, quantities and delivery note references for the pending units.':'Please confirm how many pending units arrived, the delivery date and the receipt reference. If any are outstanding, please share the expected delivery date.'):r.case.action;
+ const held=current.held!=null?' · '+money(current.held)+' on hold':'';
+ const head=context+(f['Total INR']!=null?' · '+money(f['Total INR'])+' total':'')+held;
+ const room=Math.max(0,595-head.length-ask.length);
+ return [head,issue.length>room?issue.slice(0,room)+'…':issue,ask].join('\n')
+}
+function manage(p,r){
+ const panel=add(p,'div','','note');
+ add(panel,'b',(r.case.state||'Open')+' · '+(r.case.priority||'Normal')+' priority');
+ const a=add(panel,'div','','actions');
+ const owner=choices(a,'Owner',['Accounts payable','Finance','Receiving','Procurement','Supplier'],r.case.owner);
+ const stage=choices(a,'Case status',['Open','Awaiting response','Escalated',...(r.case.blocking?[]:['Resolved'])],r.case.state);
+ const priority=choices(a,'Priority',['Normal','High','Urgent'],r.case.priority);
+ const lab=add(panel,'label','Internal note or draft request'),note=add(lab,'textarea');
+ note.rows=5;note.maxLength=600;note.placeholder='Write a note or draft a request using the invoice details.';note.className='draftText';
+ btn(panel,'Draft request',()=>{
+ if(note.value.trim()&&!confirm('Replace the current draft with a new request?'))return;
+ note.value=requestText(r,owner.value);note.focus()
+ });
+ btn(panel,'Save case update',async()=>{
+ if(note.value.trim().length<3){note.setCustomValidity('Enter a note or draft a request before saving.');note.reportValidity();note.oninput=()=>note.setCustomValidity('');return}note.setCustomValidity('');
+ const res=await requestDemo('/action',{method:'POST',headers:{'X-ClearPO':'demo'},body:JSON.stringify({run:r.id,note:note.value,owner:owner.value,priority:priority.value,state:stage.value})});
+ if(!res.ok){$('msg').textContent='Update failed. Check history.';return}
+ await refresh();show(records.find(x=>x.id===r.id))
+ },'primary');add(panel,'small',' Save to show this note in Needs attention. No message is sent.')
+}
+
+function nativeMoney(v,c){return v==null?'—':!c||c==='INR'?money(v):c+' '+Number(v).toLocaleString('en-US',{minimumFractionDigits:2})}
+function isUnchangedCheck(r){
+ return r.parent&&r.status==='Review'&&r.reason.startsWith('GRN-002')&&Number(r.approved)===0&&Number(r.previous)>0
+}
+function sourceLink(r){
+ return '/source/'+r.id+(requestDemo.workspace?'?workspace='+requestDemo.workspace:'')
+}
+function revisionDiff(panel,changes,currency){
+ const display=v=>Array.isArray(v)?v.map(l=>[l.item,l.sku,l.quantity+' × '+nativeMoney(l.price,currency),l.amount!=null?'Line total '+nativeMoney(l.amount,currency):''].filter(Boolean).join(' · ')).join(' / '):String(v??'—');
+ table(panel,['What changed','Old PDF','New PDF'],changes,(c,cell)=>{
+  cell(c.field==='rows'?'Line items':c.field==='Total INR'?'Total '+currency:c.field);cell(display(c.before));cell(display(c.after))
+ })
+}
+function revisionForm(s,r){
+ const panel=add(s,'details','','note');
+ panel.open=!!r.dispute;
+ add(panel,'summary','Review a corrected supplier invoice');
+ add(panel,'p','Choose the new PDF from the supplier. ClearPO will show what changed. Nothing is saved yet. The supplier, buyer, invoice number, order and currency must stay the same.');
+ const choose=add(panel,'label','Corrected PDF · up to 4 MB'),file=add(choose,'input');
+ file.type='file';file.accept='application/pdf';file.style.display='block';
+ const msg=add(panel,'p');msg.setAttribute('role','status');
+ const comparison=add(panel,'div');
+ file.onchange=async()=>{
+  comparison.replaceChildren();msg.textContent='';
+  const pdf=file.files[0];if(!pdf)return;
+  if(!pdf.size||pdf.size>4000000){msg.textContent='Select a PDF up to 4 MB.';return}
+  const headers={'X-ClearPO':'demo','X-Run':String(r.id),'X-Original':r.sha256};
+  const send=async(path,extra={})=>{
+   const res=await requestDemo(path,{method:'POST',headers:{...headers,...extra},body:pdf});
+   if(res.status===413)throw Error('The file or workspace has reached its size limit.');
+   if(res.status===503)throw Error('The service is busy. Please retry in a moment.');
+   const result=await res.json();
+   if(!res.ok)throw Error(result.error||'Please check the latest case in history.');
+   return result
+  };
+  msg.textContent='Checking what changed…';
+  try{
+   const result=await send('/compare');
+   if(file.files[0]!==pdf)return;
+   msg.textContent='Here’s what changed. Check that the new details match the file the supplier sent. ClearPO keeps both copies.';
+   const links=add(comparison,'div','','actions');
+   const old=add(links,'a','Old PDF ↗');old.href=sourceLink(r);old.target='_blank';old.rel='noopener';
+   const view=btn(links,'New PDF ↗',()=>{
+    const url=URL.createObjectURL(pdf);window.open(url,'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(url),60000)
+   },'link');
+   revisionDiff(comparison,result.changes,r.fx?.currency||r.fields.Currency);
+   const ref=fieldInput(comparison,'Supplier note number or reason for the change','');ref.maxLength=350;
+   const l=add(comparison,'label'),ok=add(l,'input');ok.type='checkbox';l.append(' I checked that this is the new invoice the supplier sent.');
+   const feedback=add(comparison,'p');feedback.setAttribute('role','status');
+   add(comparison,'small','Saving runs all checks again. The invoice can still stay on hold.');const save=btn(comparison,'Save & recheck',async()=>{
+    if(!ok.checked||ref.value.trim().length<3){feedback.textContent='Enter a note number or reason (at least 3 characters) and tick the box after checking the file.';return}
+    if(file.files[0]!==pdf||busy)return;
+    file.disabled=save.disabled=busy=true;
+    try{
+     const next=await send('/replace',{'X-Verified':'yes','X-Preview':result.preview,'X-Reason':encodeURIComponent(ref.value.trim())});
+     await refresh();show(records.find(t=>t.id===next.id)||next)
+    }catch(e){feedback.textContent=e.message+' Check history before retrying.'}
+    finally{file.disabled=save.disabled=busy=false}
+   },'primary')
+  }catch(e){if(file.files[0]===pdf)msg.textContent=e.message}
+ }
+ return panel
+}
+// Only offer shortcuts to controls that this result actually rendered.
+function resultShortcut(route){
+ const {bar,task}=route;
+ if(!task)return;
+ const {label,target}=task;
+ target.classList.add('task');
+ const jump=btn(bar,label,()=>{
+  if(task.destination){show(task.destination);return}
+  if(target.tagName==='DETAILS')target.open=true;
+  target.tabIndex=-1;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start'})
+ },'primary');
+ glyph(jump,task.icon)
+}
+function show(r){
+ if(isUnchangedCheck(r)&&records.some(x=>x.id===r.parent))return unchangedReceipt(r.parent);
+ const local=v=>nativeMoney(v,r.fields.Currency);
+
+ const f=r.fields,p=$('record');page('record',f.Invoice||'Invoice ID missing');p.replaceChildren();
+ compactLab(true);
+ const latest=!r.parent&&(r.receipt_hold||r.status==='Partial')&&records.find(x=>x.parent===r.id&&['Partial','Approved'].includes(x.status));
+ const route={};
+ function offer(label,target,icon,priority,destination){
+  if(!route.task||priority>route.task.priority)route.task={label,target,icon,priority,destination}
+ }
+ decision(p,r,local,latest,route);
+ const trace=add(p,'div','','trace');
+ add(trace,'b','Processing');
+ for(const e of r.events.filter(x=>x.stage!=='Check'&&x.state!=='started')){
+ const label=e.stage==='Verify and reconcile'&&e.state==='failed'&&r.status!=='Failed'?'exception':e.state;
+ glyph(add(trace,'span',({'Verify and reconcile':'Match order and delivery','Intake':'Open PDF','Extract':'Read invoice','Record decision':'Save result'}[e.stage]||e.stage)+' · '+(label==='exception'?'needs attention':label)),e.state==='passed'?'Approved':e.state==='skipped'?'Partial':'Review');
+ }
+ const ms=v=>Number(v).toLocaleString('en-US',{maximumFractionDigits:1})+' ms';
+ if(r.total_ms!=null){
+ const ai=r.semantic?.ms||0,other=Math.max(0,r.total_ms-r.elapsed_ms-ai);
+ add(trace,'b',ms(r.total_ms)+' total');
+ add(trace,'small',ms(r.elapsed_ms)+' engine'+(r.semantic?' · '+ms(ai)+' AI matching':'')+' · '+ms(other)+' intake & other');
+ }else add(trace,'small',ms(r.elapsed_ms)+' engine');
+
+ const s=add(p,'section','','pad'),n=add(s,'div','','note');
+ const cleaned=r.pages?.find(x=>x.recovery)?.recovery;
+ if(cleaned)add(n,'p',(cleaned.angle?'We straightened the scan and adjusted the contrast. ':'We adjusted the contrast and reduced image noise. ')+'The original PDF is unchanged.');
+ if(r.status==='Review'&&Object.keys(cleaned?.references||{}).length){
+ add(n,'b','Check these labels on the invoice');
+ add(n,'p','These could refer to a different document. Confirm what they mean before using them.');
+ for(const [label,value] of Object.entries(cleaned.references))add(n,'div',label+' · '+value)
+ }
+ if(r.azure)add(n,'p','Azure checked this PDF. Verify its suggestions against the original before continuing.');
+ else if(r.issues?.some(x=>x.startsWith('Azure could not')))add(n,'p','Azure could not read this PDF. Check the details below against the original.');
+ if(r.status==='Review'&&!r.correction&&!records.some(y=>y.correction?.source_run===r.id)&&r.pages?.some(x=>['scan','mixed'].includes(x.kind)&&!x.ocr_consensus)){
+ add(n,'p','Check the details below. If you cannot read them on the invoice, ask the supplier for a clearer copy.');
+ requestCopy(n)
+ }
+ if(r.fx){
+ const fx=r.fx, native=fx.currency===f.Currency;
+ add(n,'b',native?'Invoice currency · '+fx.currency:'Order currency · '+f.Currency);
+ if(r.issues?.some(x=>x.includes('Currency'))){add(n,'p','Please verify the currency before applying an exchange rate.')}else if(fx.rate){
+ add(n,'p','Demo treasury rate · '+fx.date+' · 1 '+fx.currency+' = ₹'+fx.rate+' · Fixed for testing, no live feed.');
+ if(!native&&fx.original?.['Total INR'])add(n,'p',nativeMoney(fx.original['Total INR'],fx.currency)+' × '+fx.rate+' = '+money(f['Total INR'])+' order equivalent.');
+ if(native&&Number(r.approved)>0)add(n,'p',local(r.approved)+' × '+fx.rate+' = '+money(r.approved_inr)+' cleared in INR equivalent.');
+ add(n,'small',native?'The invoice stays in '+fx.currency+'. ClearPO uses INR for the approval limit, rounding checks and reporting.':'The contract allows conversion to INR before matching against the order.');
+ }else add(n,'p','No authorised exchange rate is available for this date.');
+ details(n,'Original currency evidence',r.fx)}
+ if(r.pages?.[0]?.rotation)add(n,'p','OCR rotated the scan '+r.pages[0].rotation+'° counterclockwise for reading. The original PDF is unchanged.');
+ if(r.pages?.[0]?.ocr_consensus)add(n,'p','Scan cross-check passed. Two image scales agreed on the extracted table and invoice fields.');
+ if(r.layout_unavailable)add(n,'p','Local layout reader unavailable. Verify against the PDF.');
+ if(r.draft){
+ const a=r.draft, fmt=v=>Array.isArray(v)?v.map(row=>[row.item,row.sku,row.quantity,'×',row.price,row.amount].filter(x=>x!=null&&x!=='').join(' ')).join(' / '):String(v);
+ const filled=Object.entries(a.added).map(([k,v])=>k+' ('+v+')');
+ if(filled.length)add(n,'p',(r.editable?'Suggested in correction form':'Additional readings for review')+' · '+filled.join(', '));
+ if(!r.editable&&filled.length)details(n,'Suggested values',a.fields);
+ if(a.conflicts.length){
+ add(n,'b','Conflicting readings · Check the original PDF before saving');
+ table(n,['Field','Kept in draft','Other reading','Source'],a.conflicts,(x,cell)=>{cell(x.field);cell(fmt(x.local));cell(fmt(x.alternative));cell(x.source)})
+ }
+ if(a.withheld.length)add(n,'p','Left blank due to low or missing confidence · '+a.withheld.join(', '));
+ }
+ if(r.bundle_groups){
+ const proposed=r.semantic?.results?.find(x=>x.kind==='bundle'&&x.match)?.match;
+ const same=(a,b)=>JSON.stringify([...a].sort())===JSON.stringify([...b].sort());
+ add(n,'h3','Bundle check · '+f.PO);
+ add(n,'p',r.bundle_quantity+' × '+local(r.bundle_price)+' per kit · '+r.bundle_count+' combinations at this price');
+ if(!r.bundle_count)add(n,'p','No combination of order lines matches this price. Request a component breakdown.');
+ for(const [i,group] of r.bundle_groups.entries()){
+ const names=group.map(l=>l.name),option=add(n,'div','','kit-option');
+ const suggested=proposed&&same(proposed,names);
+ add(option,'h3','Option '+(i+1)+(suggested?' · Suggested components':''));
+ table(option,['Component','PO unit price','Received','Committed','Available','Needed'],group,(l,cell)=>{
+ cell(l.name);cell(local(l.price));cell(l.received);cell(l.prior);cell(l.available);cell(r.bundle_quantity)
+ });
+ const enough=group.every(l=>l.available>=r.bundle_quantity);
+ add(option,'small',local(group.reduce((s,l)=>s+Number(l.price),0))+' per kit · '+(enough?'Enough uncommitted receipts':'Receipt shortfall'));
+ }
+ if(r.bundle_count>r.bundle_groups.length)add(n,'small','Showing the first '+r.bundle_groups.length+' combinations.');
+ add(n,'p','The order lists specific models. Confirm the supplied components with a packing list or supplier breakdown.');
+
+ }
+ if(r.manual_product&&r.status==='Review'&&!r.parent&&!records.some(y=>y.correction?.source_run===r.id)){
+ const panel=add(s,'div','','note');
+ if(!r.dispute)offer('Check product model',panel,'Review',6);
+ add(panel,'h3',r.dispute?'Model check':'Which product arrived?');
+ const pair=add(panel,'div','','matchPair');
+ for(const [label,name] of [['On the invoice',r.manual_product.source],['On the order · '+r.manual_product.po,r.manual_product.match]]){
+  const cell=add(pair,'div');add(cell,'small',label);add(cell,'b',name)
+ }
+ confirmationBox(panel,r,r.manual_product,false,true)
+ }
+ if(r.replaceable)offer('Review corrected PDF',revisionForm(s,r),'invoice',r.dispute?7:1);
+ if(!r.parent&&r.correction?.field==='Replacement'){
+  const changes=add(s,'section','','note');add(changes,'h3','Supplier correction');
+  add(changes,'p',r.correction.reason);revisionDiff(changes,r.correction.value,r.fx?.currency||r.fields.Currency);
+  const prior=records.find(t=>t.id===r.correction.source_run);
+  if(prior){
+   const pdf=add(changes,'a','Old PDF ↗');pdf.href=sourceLink(prior);pdf.target='_blank';pdf.rel='noopener';
+   const note=lastNote(prior);if(note)add(changes,'p','Previous case note · '+note.note)
+  }
+ }
+ if(r.semantic){
+ const a=r.semantic, panel=add(s,'div','','note');
+ add(panel,'h3','AI match suggestions');
+ add(panel,'small','Suggestions only. ClearPO still checks the order and delivery records.');
+ if(a.status!=='complete')add(panel,'p','AI suggestions could not be completed. Check the invoice manually.');
+ for(const x of a.results){
+ const target=Array.isArray(x.match)?x.match.join(' + '):x.match;
+ add(panel,'p',({field:'Field',product:'Product',bundle:'Bundle'})[x.kind]+' · '+x.source+(x.value?' = '+x.value:'')+' → '+(target||'No reliable match'));
+ if(x.method==='exact component list')add(panel,'small','The AI made no suggestion. The listed items match one set on the order.');
+ if(x.method==='component check')add(panel,'small','The suggested list did not match all the items.');
+ if(!target)continue;
+ if(x.kind==='field')add(panel,'small','Page '+x.page+' · Check the printed label and use the field editor below only if verified.');
+ if(x.kind==='bundle')add(panel,'small','Verify every component with the supplier. Price alone cannot confirm the bundle.');
+ const kit=x.kind==='bundle'&&r.reason.startsWith('MAT-001');
+ if((x.kind==='product'||kit)&&f.rows.length===1&&!records.some(y=>y.correction?.source_run===r.id)){
+ if(!r.manual_product){confirmationBox(panel,r,x,kit);offer(kit?'Check kit contents':'Check product model',panel,'Review',5)}
+ }
+ }
+ }
+ if(r.azure)details(n,'Azure suggestions and confidence',r.azure);
+ const savedNote=lastNote(r);
+ if(savedNote){
+ const saved=add(s,'div','','savedRequest');
+ glyph(add(saved,'b','Latest saved note · '+savedNote.owner),'files');
+ add(saved,'p',savedNote.note);add(saved,'small',new Date(savedNote.at).toLocaleString('en-IN')+' · Saved internally')
+ }
+ if(attention(r)&&r.case){
+ const box=add(s,'details');glyph(add(box,'summary','Manage case · '+r.case.owner+' · '+r.case.state),'Review');manage(box,r);offer('Add a note or draft a request',box,'files',2);if(!r.manual_product&&r.reason.startsWith('MAT-001')&&!r.semantic?.results?.some(x=>x.match))box.open=true
+ }
+ if(r.actions?.length){
+ const log=add(s,'details');add(log,'summary','Case history · '+r.actions.length+(r.actions.length===1?' update':' updates'));
+ for(const a of r.actions){add(log,'b',new Date(a.at).toLocaleString('en-IN')+' · '+a.owner+' · '+a.state+' · '+a.priority);add(log,'p',a.note)}
+ }
+
+ if(r.correction?.field==='Fields')details(s,'Correction history',{before:records.find(x=>x.id===r.correction.source_run)?.fields??r.original_fields,after:r.correction.value,reason:r.correction.reason});
+
+ if(r.states){const gaps=Object.entries(r.states).filter(([k,v])=>k!=='PO'&&v!=='observed').map(([k,v])=>k+' '+v);if(gaps.length)details(n,'Fields to check',gaps)}
+ if(!Number(r.clarification)&&attention(r)&&r.case?.owner&&r.status!=='Review'&&r.status!=='Partial'&&!latest)add(n,'p',r.case.action);
+
+ if(r.due)add(n,'p','Due '+r.due);
+ if(r.rounding?.length)add(n,'p','Rounding adjustments · '+r.rounding.map(x=>x.level+' '+x.paise+' paise').join(' / '));
+
+ if(r.correction&&r.correction.field!=='Replacement')add(n,'p','Correction · '+r.correction.actor+' · '+r.correction.reason);
+ const prev=records.find(x=>x.id===r.correction?.source_run);
+ if(prev)btn(n,'View previous decision',()=>show(prev),'link');
+ const next=records.find(x=>!x.parent&&x.correction?.source_run===r.id);
+ if(!next&&!r.parent&&r.status==='Review'&&((r.candidates?.length&&(r.reason.startsWith('PO-003')||r.reason.startsWith('MAT-002')&&f.rows.length===1))||r.recoverable)){
+ const bundle=r.reason.startsWith('MAT-002');
+ const choice=add(n,'div','','task');
+ const choiceTitle=bundle?'Check kit contents':r.recoverable?'Check invoice number':'Choose the correct order';
+ add(choice,'h3',choiceTitle);
+ offer(choiceTitle,bundle?n:choice,'orders',6);
+ let form=add(choice,'div','',bundle?'kit-verify':'actions'),field=add(form,r.recoverable?'input':'select');
+ field.setAttribute('aria-label','Confirmed value');
+ if(r.recoverable)field.placeholder='Exact printed document number';
+ else{add(field,'option','Choose an option').value='';r.candidates.forEach(c=>add(field,'option',c.po||c.join(' + ')).value=JSON.stringify(c.po||c))}
+ const why=fieldInput(form,bundle?'Source of bundle confirmation':'Source and reason','');
+ why.placeholder=bundle?'Packing list or supplier confirmation reference':'Source and reason';why.maxLength=350;
+ let verified;
+ if(bundle){
+ const label=add(form,'label');verified=add(label,'input');verified.type='checkbox';
+ label.append('I verified all components and models against supplier evidence.');
+ }
+ let hint=add(choice,'small');
+ btn(form,bundle?'Confirm components & recheck':'Confirm & recheck',()=>{
+ if(bundle&&!verified.checked){hint.textContent='Verify the supplied components before rechecking.';return}
+ if(!field.value.trim()||why.value.trim().length<3){hint.textContent='Enter the verified value and supporting evidence.';return}
+ run('/correct',JSON.stringify({run:r.id,value:r.recoverable?field.value:JSON.parse(field.value),reason:why.value,verified:!!verified?.checked}))
+ },'primary')
+ }
+
+
+ if(r.parent){
+ const root=records.find(x=>x.id===r.parent);
+ if(root){
+ const strip=add(s,'div','','deliveryHistory');
+ const head=add(strip,'div','','row');glyph(add(head,'h3','Clearance summary'),'receipts');
+
+ const grid=add(strip,'div','','clearGrid');
+ for(const [label,value] of [['Previously cleared',r.previous],['This receipt',r.approved],['Cleared to date',r.cumulative]]){
+ const el=add(grid,'div');add(el,'small',label);add(el,'b',local(value))
+ }
+ }
+ }
+ if((r.status==='Partial'||r.receipt_hold)&&!r.parent){
+ const checks=records.filter(x=>x.parent===r.id);
+ if(checks.length){
+ const current=checks.find(x=>['Partial','Approved'].includes(x.status));
+
+ const history=add(s,'div','','deliveryHistory');
+ const head=add(history,'div','','row');glyph(add(head,'h3','Receipt history'),'files');
+ if(current?.status==='Approved')add(head,'span','Resolved','badge Approved');
+ const events=checks.filter(x=>!isUnchangedCheck(x));
+ const unchanged=checks.length-events.length;
+ for(const x of [...events,r]){
+  const row=x===r?add(history,'div','','deliveryRow origin'):btn(history,'',()=>show(x),'deliveryRow');
+  const event=add(row,'span');
+  glyph(add(event,'b',x===r?'Invoice received':x.status==='Approved'?'Balance cleared':x.status==='Partial'?'Additional delivery':'Receipt needs review'),x===r?'invoice':x.status);
+  add(event,'small',new Date(x.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}));
+  for(const [label,value] of [['Cleared',x.approved],['On hold',x.held]]){
+    const col=add(row,'span');add(col,'small',label);add(col,'b',local(value))
+  }
+  if(x!==r)add(row,'span','›')
+ }
+
+ if(unchanged)add(history,'small',unchanged+' earlier '+(unchanged===1?'check':'checks')+' found no new receipts.','caption');
+
+ }
+ if(r.outstanding?.length){
+ const panel=add(s,'section','','receivingBox');
+ const heading=add(panel,'div','','row');
+ const canReceive=r.outstanding.some(x=>x.maximum>0);
+ offer(canReceive?'Check delivery':'Check quantities',panel,'receipts',6);
+ glyph(add(heading,'h3',canReceive?'Confirm a delivery':'Review order coverage'),'receipts');
+ add(heading,'span',local((latest||r).held)+' on hold','badge Review');
+ if(canReceive)add(panel,'p','Enter only new deliveries. ClearPO will create a receipt and check the invoice again.','muted');
+ for(const x of r.outstanding){
+ const part=add(panel,'div','','deliveryItem');
+ const billed=r.lines.filter(l=>l.id===x.line).reduce((n,l)=>n+l.billed,0);
+ const top=add(part,'div','','row');add(top,'b',x.name);add(top,'small',x.po+' · '+x.line);
+ const progress=add(part,'progress');progress.max=billed;progress.value=billed-x.pending;
+ progress.setAttribute('aria-label',x.name+' units cleared');
+ const numbers=add(part,'div','','row');add(numbers,'span',(billed-x.pending)+' of '+billed+(billed===1?' billed unit approved':' billed units approved'));add(numbers,'b',units(x.pending)+' on hold');
+ const excess=Math.max(0,x.pending-x.available-x.maximum);
+ if(excess)add(part,'p',units(excess)+' above the remaining order quantity. Ask Procurement to review the order or request a supplier credit. A receipt cannot clear this excess.','receipt-error');
+ if(x.maximum<1&&excess)continue;
+ if(x.maximum<1){add(part,'p','Receipts already cover this item. No further entry is needed.');continue}
+ if(x.available>0&&!excess)add(part,'p',x.available+(x.available===1?' unit already has a receipt.':' units already have receipts.')+' Only '+x.maximum+' more '+(x.maximum===1?'unit needs':'units need')+' to be recorded before the full line can clear.');
+ const form=add(part,'div','','receiptForm'),qty=fieldInput(form,'Newly received','');
+ qty.type='number';qty.min=1;qty.max=x.maximum;qty.placeholder=x.maximum===1?'1':'1–'+x.maximum;
+ const label=add(form,'label','','receiptVerify'),ok=add(label,'input');ok.type='checkbox';label.append(' I verified this delivery');
+ const hint=add(part,'small',receiptHint(x.maximum,NaN),'muted');
+ hint.setAttribute('aria-live','polite');
+ qty.addEventListener('input',()=>{
+ const q=qty.valueAsNumber;
+ hint.textContent=receiptHint(x.maximum,q)
+ });
+ const err=add(part,'div','','receipt-error');
+ err.id='receipt-error-'+x.line;err.setAttribute('role','alert');
+ qty.setAttribute('aria-describedby',err.id);
+ function validateReceipt(submit){
+ const q=qty.valueAsNumber;
+ let message='',target=qty;
+ if(submit||qty.value||qty.validity.badInput)message=receiptError(x.maximum,q,x.name);
+ if(!message&&submit&&!ok.checked){target=ok;message='Please confirm that you verified this delivery.'}
+ hint.hidden=!!message;
+ err.textContent=message;
+ for(const input of [qty,ok])input.setCustomValidity('');
+ for(const input of [qty,ok])input.setAttribute('aria-invalid',String(!!message&&input===target));
+ if(!message)return true;
+ target.setCustomValidity(message);
+ if(submit){target.focus();target.setAttribute('aria-describedby',err.id)}
+ return false
+ }
+ for(const input of [qty,ok])input.addEventListener('input',()=>validateReceipt(false));
+ btn(form,'Record & recheck',()=>{
+ if(!validateReceipt(true))return;
+ const payload={run:r.id,line:x.line,quantity:+qty.value,verified:true,expected_received:x.received};
+ // Support existing local sessions until their server restarts.
+ if(!automaticGRN)payload.receipt='GRN-'+x.po+'-'+x.line+'-'+(x.received+1);
+ run('/receipt',JSON.stringify(payload))
+ },'primary')
+ }
+ if(r.outstanding.some(x=>x.maximum>0||x.available>0)){
+ const foot=add(panel,'div','','row receiptFoot');add(foot,'span','Already recorded by Receiving? Check for updates without creating another receipt.');
+ btn(foot,'Recheck existing receipts',async()=>{
+ if(!automaticGRN){
+  try{
+   const res=await requestDemo('/procurement',{cache:'no-store'});
+   if(!res.ok)throw Error();
+   const {orders}=await res.json();
+   if(r.outstanding.every(x=>orders.find(o=>o.id===x.po)?.lines.find(l=>l.id===x.line)?.available===0)){
+    await refresh();return unchangedReceipt(r.id)
+   }
+  }catch{$('msg').textContent='Unable to check receipts. Reconnect and try again.';return}
+ }
+ run('/receipt',JSON.stringify({run:r.id,recheck:true}))
+ },'link');
+ }
+ }
+ }
+ if(!r.bundle_groups)for(const c of r.candidates||[])add(n,'p',c.po?c.po+' · '+c.available.join(', ')+' available'+(c.exact?' · exact balance':''):JSON.stringify(c));
+ for(const issue of [...new Set(r.issues||[])].slice(0,4))add(n,'p',issue);
+ const inspect=add(p,'details');inspect.id='inspect';
+ glyph(add(inspect,'summary',r.editable&&!next&&!r.parent?'Check and correct invoice details':'View PDF and invoice details'),'invoice');
+ const canEdit=!!r.editable&&!next&&!r.parent;
+ inspect.open=canEdit;
+ if(canEdit)offer('Check invoice details',inspect,'invoice',5);
+ const g=add(inspect,'div','','grid'),left=add(g,'section','','pad'),right=add(g,'section','','pad');
+ const top=add(left,'div','','row');add(top,'h2','Source invoice');let a=add(top,'a','Open PDF ↗');a.href=sourceLink(r);a.target='_blank';a.rel='noopener';
+ let frame=add(left,'iframe');frame.title='Original invoice';frame.src=a.href+'#toolbar=0';
+ add(right,'h2','Extracted fields');
+ const sourceFields=r.fx?.original||f;
+ for(const [k,v] of Object.entries(sourceFields)){if(k==='rows')continue;let cell=add(right,'div','','cell');add(cell,'small',k==='Total INR'?'Total '+(sourceFields.Currency||''):k);add(cell,'b',v)}
+ for(const row of sourceFields.rows||[])add(right,'p',row.item+(row.sku?' · '+row.sku:'')+' · '+row.quantity+' × '+nativeMoney(row.price,sourceFields.Currency));
+ if(canEdit)correctionPanel(right,r);details(right,'Field evidence',{states:r.states,evidence:r.evidence});details(right,'Receipt and allocation details',r.lines||[]);p.append(trace);const audit=add(p,'details');audit.className='audit';glyph(add(audit,'summary','Execution log · '+r.elapsed_ms+' ms'),'chart');
+ if(r.semantic)add(audit,'p','AI suggestions · '+r.semantic.model+' · '+(r.semantic.ms??0)+' ms');
+ const log=add(audit,'div','','log');for(const e of r.events.filter(x=>x.stage!=='Check'&&x.state!=='started'))add(log,'span',e.stage+' · '+e.state);
+ add(audit,'p','Run #'+r.id+(r.parent?' · Original #'+r.parent:'')+(r.case?.resolved_by?' · Resolved by #'+r.case.resolved_by:'')+(r.identity?' · Match method: '+r.identity:'')+(r.authority?' · Approval limit '+money(r.authority):''));
+ if(!r.parent&&records.some(x=>x.parent===r.id))details(audit,'Receipt checks',records.filter(x=>x.parent===r.id).map(x=>({run:x.id,at:x.at,result:isUnchangedCheck(x)?'No change':x.status,cleared:x.approved,held:x.held})));
+ add(audit,'p',r.reason+' · Policy version '+r.policy);
+ details(audit,'Policy checks and evidence',r.events);
+ if(next)offer('View updated decision',n,'files',9,next);
+ else if(r.parent&&records.some(x=>x.id===r.parent))offer('View original case',s,'receipts',4,records.find(x=>x.id===r.parent));
+ else if(r.original&&records.some(x=>x.id===r.original))offer('Open original invoice',n,'files',4,records.find(x=>x.id===r.original));
+ resultShortcut(route);
+ if(!n.textContent)n.remove();
+ if(!s.textContent)s.remove();
+}
+function unchangedReceipt(id){
+ const root=records.find(x=>x.id===id);
+ show(root);
+ const card=$('record').querySelector('.decision');
+ const notice=add(card,'div','No new receipts found. The approved amount and outstanding balance are unchanged.','policy');
+ notice.setAttribute('role','status')
+}
+async function run(url,data){
+ if(busy)return;if(!data||data.size>4000000||data.size===0){$('msg').textContent='Select a PDF up to 4 MB.';return}
+ busy=true;const enabled=document.querySelectorAll('button:enabled');enabled.forEach(b=>b.disabled=true);$('msg').textContent='';$('live').textContent='Checking invoice…';
+ const headers={'X-ClearPO':'demo'};
+ if((url==='/run'||url==='/azure')&&$('useGroq')?.checked){
+  headers['X-Use-Groq']='yes';$('useGroq').checked=false
+ }
+ try{let res=await requestDemo(url,{method:'POST',body:data,headers});if(!res.ok){if(url==='/correct'&&res.status===409){$('live').textContent='';$('msg').textContent='This verification was not saved. Reopen the invoice from history and check the latest evidence before retrying.';return}if(url==='/receipt'&&res.status===409){await refresh();show(records.find(x=>x.id===JSON.parse(data).run));$('msg').textContent='Receipt not accepted. Check the latest delivery and remaining quantity before trying again.';$('live').textContent='';return}throw Error()}
+ let reader=res.body.pipeThrough(new TextDecoderStream()).getReader(),buffer='',result;
+ while(true){let x=await reader.read();if(x.done)break;buffer+=x.value;let lines=buffer.split('\n');buffer=lines.pop();for(const line of lines){const r=JSON.parse(line);if(r.stage){const phase=add($('live'),'div',r.stage+' · '+r.state);glyph(phase,'chart')}else result=r}}
+ if(!result)throw Error();$('file').value='';
+ if(result.blocked){blocked(result.blocked);return}
+ await refresh();
+ if(result.unchanged)return unchangedReceipt(result.id);
+ show(records.find(x=>x.id===result.id)||result);
+ if(url==='/receipt'){
+  const id=result.posted_receipt||JSON.parse(data).receipt;
+  if(id){
+   const line=add($('record').querySelector('.decision'),'div','Receipt recorded ','policy');
+   refButton(line,'receipts',id)
+  }
+ }
+ }catch(e){$('live').textContent='';$('msg').textContent=e.offline?e.message:'Run interrupted. Refresh history before retrying.'}
+ finally{busy=false;enabled.forEach(b=>b.disabled=false);$('export').disabled=!filtered.length}
+}
+$('find').oninput=historyView;$('filter').onchange=historyView;$('submit').onclick=()=>run('/run',$('file').files[0]);
+$('uploadHome').onclick=$('newBtn').onclick=()=>{page('intake','New invoice');$('file').focus()};$('back').onclick=async()=>{await refresh();page('home','Invoice workspace')};
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag')};$('drop').ondragleave=()=>$('drop').classList.remove('drag');$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');$('file').files=e.dataTransfer.files};
+(async()=>{let info=await(await requestDemo('/info')).json();automaticGRN=!!info.automatic_grn;hash=info.partial;caseUI(info);await refresh();
+ const names=['All items delivered','Partial delivery','Missing order number','Unclear bundle','Missing invoice number','Different product wording','Unusual invoice label','Itemised kit'];
+ (await(await requestDemo('/samples')).json()).forEach((f,i)=>{let b=btn($('samples'),names[i]||f,async()=>run('/run',await(await requestDemo('/samples/'+f)).blob()));add(b,'small',['30 laptops','5 keyboards short','Two possible orders','Two possible sets','Check the PDF','Portable computer X1','Billing Ref','Laptop, keyboard and mouse'][i]||'')});
+ page('home','Invoice workspace')
+})().catch(e=>$('msg').textContent=e.offline?e.message:'Workspace could not load. Restart the local server.')
+</script></html>

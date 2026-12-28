@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: clearpo
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: OMP_THREAD_LIMIT
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: CLEARPO_LLM
+        value: "1"
+      - key: CLEARPO_PROVIDER
+        value: groq
+      - key: CLEARPO_PUBLIC_AZURE
+        value: "1"
+      - key: CLEARPO_AZURE_TIER
+        value: F0

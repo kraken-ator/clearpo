@@ -1,0 +1,413 @@
+{
+  "vendors": [
+    {
+      "id": "APX",
+      "name": "Apex Systems",
+      "status": "active"
+    },
+    {
+      "id": "ORB",
+      "name": "Orbit Office",
+      "status": "active"
+    }
+  ],
+  "products": [
+    {
+      "id": "X1",
+      "name": "Laptop X1",
+      "unit": "each"
+    },
+    {
+      "id": "M2",
+      "name": "Monitor M2",
+      "unit": "each"
+    },
+    {
+      "id": "K3",
+      "name": "Keyboard K3",
+      "unit": "each"
+    },
+    {
+      "id": "M331",
+      "name": "Mouse M331",
+      "unit": "each"
+    },
+    {
+      "id": "M1",
+      "name": "Mouse M1",
+      "unit": "each"
+    },
+    {
+      "id": "K2",
+      "name": "Keyboard K2",
+      "unit": "each"
+    },
+    {
+      "id": "S4",
+      "name": "Stand S4",
+      "unit": "each"
+    },
+    {
+      "id": "W5",
+      "name": "Webcam W5",
+      "unit": "each"
+    }
+  ],
+  "vendor_skus": [
+    {
+      "vendor": "APX",
+      "sku": "APX-X1",
+      "product": "X1"
+    },
+    {
+      "vendor": "APX",
+      "sku": "APX-M2",
+      "product": "M2"
+    },
+    {
+      "vendor": "APX",
+      "sku": "APX-K3",
+      "product": "K3"
+    },
+    {
+      "vendor": "ORB",
+      "sku": "ORB-M331",
+      "product": "M331"
+    },
+    {
+      "vendor": "ORB",
+      "sku": "ORB-X1",
+      "product": "X1"
+    },
+    {
+      "vendor": "ORB",
+      "sku": "ORB-M1",
+      "product": "M1"
+    },
+    {
+      "vendor": "ORB",
+      "sku": "ORB-K2",
+      "product": "K2"
+    },
+    {
+      "vendor": "ORB",
+      "sku": "ORB-S4",
+      "product": "S4"
+    },
+    {
+      "vendor": "ORB",
+      "sku": "ORB-W5",
+      "product": "W5"
+    }
+  ],
+  "orders": [
+    {
+      "id": "PO-101",
+      "vendor": "APX",
+      "status": "open",
+      "currency": "INR",
+      "limit_paise": 500000000,
+      "tax": "none",
+      "charges": "none"
+    },
+    {
+      "id": "PO-102",
+      "vendor": "APX",
+      "status": "open",
+      "currency": "INR",
+      "limit_paise": 73000000,
+      "tax": "none",
+      "charges": "none"
+    },
+    {
+      "id": "PO-103",
+      "vendor": "ORB",
+      "status": "open",
+      "currency": "INR",
+      "limit_paise": 1800000,
+      "tax": "none",
+      "charges": "none"
+    },
+    {
+      "id": "PO-104",
+      "vendor": "ORB",
+      "status": "open",
+      "currency": "INR",
+      "limit_paise": 4500000,
+      "tax": "none",
+      "charges": "none"
+    },
+    {
+      "id": "PO-105",
+      "vendor": "ORB",
+      "status": "open",
+      "currency": "INR",
+      "limit_paise": 56000000,
+      "tax": "none",
+      "charges": "none"
+    }
+  ],
+  "po_lines": [
+    {
+      "po": "PO-101",
+      "id": "L01",
+      "product": "X1",
+      "ordered": 100,
+      "price": "50000"
+    },
+    {
+      "po": "PO-102",
+      "id": "L01",
+      "product": "X1",
+      "ordered": 10,
+      "price": "50000"
+    },
+    {
+      "po": "PO-102",
+      "id": "L02",
+      "product": "M2",
+      "ordered": 20,
+      "price": "10000"
+    },
+    {
+      "po": "PO-102",
+      "id": "L03",
+      "product": "K3",
+      "ordered": 30,
+      "price": "1000"
+    },
+    {
+      "po": "PO-103",
+      "id": "L01",
+      "product": "M331",
+      "ordered": 20,
+      "price": "900"
+    },
+    {
+      "po": "PO-104",
+      "id": "L01",
+      "product": "M331",
+      "ordered": 50,
+      "price": "900"
+    },
+    {
+      "po": "PO-105",
+      "id": "L01",
+      "product": "X1",
+      "ordered": 10,
+      "price": "50000"
+    },
+    {
+      "po": "PO-105",
+      "id": "L02",
+      "product": "M1",
+      "ordered": 10,
+      "price": "1000"
+    },
+    {
+      "po": "PO-105",
+      "id": "L03",
+      "product": "K2",
+      "ordered": 10,
+      "price": "2000"
+    },
+    {
+      "po": "PO-105",
+      "id": "L04",
+      "product": "S4",
+      "ordered": 10,
+      "price": "1500"
+    },
+    {
+      "po": "PO-105",
+      "id": "L05",
+      "product": "W5",
+      "ordered": 10,
+      "price": "1500"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "GRN-101-1",
+      "po": "PO-101",
+      "posted_on": "2026-12-11",
+      "status": "posted"
+    },
+    {
+      "id": "GRN-101-2",
+      "po": "PO-101",
+      "posted_on": "2026-12-12",
+      "status": "posted"
+    },
+    {
+      "id": "GRN-102-1",
+      "po": "PO-102",
+      "posted_on": "2026-12-11",
+      "status": "posted"
+    },
+    {
+      "id": "GRN-103-1",
+      "po": "PO-103",
+      "posted_on": "2026-12-11",
+      "status": "posted"
+    },
+    {
+      "id": "GRN-104-1",
+      "po": "PO-104",
+      "posted_on": "2026-12-11",
+      "status": "posted"
+    },
+    {
+      "id": "GRN-105-1",
+      "po": "PO-105",
+      "posted_on": "2026-12-11",
+      "status": "posted"
+    }
+  ],
+  "receipt_lines": [
+    {
+      "receipt": "GRN-101-1",
+      "id": "L01",
+      "po": "PO-101",
+      "line": "L01",
+      "qty": 40
+    },
+    {
+      "receipt": "GRN-101-2",
+      "id": "L01",
+      "po": "PO-101",
+      "line": "L01",
+      "qty": 30
+    },
+    {
+      "receipt": "GRN-102-1",
+      "id": "L01",
+      "po": "PO-102",
+      "line": "L01",
+      "qty": 10
+    },
+    {
+      "receipt": "GRN-102-1",
+      "id": "L02",
+      "po": "PO-102",
+      "line": "L02",
+      "qty": 20
+    },
+    {
+      "receipt": "GRN-102-1",
+      "id": "L03",
+      "po": "PO-102",
+      "line": "L03",
+      "qty": 25
+    },
+    {
+      "receipt": "GRN-103-1",
+      "id": "L01",
+      "po": "PO-103",
+      "line": "L01",
+      "qty": 20
+    },
+    {
+      "receipt": "GRN-104-1",
+      "id": "L01",
+      "po": "PO-104",
+      "line": "L01",
+      "qty": 50
+    },
+    {
+      "receipt": "GRN-105-1",
+      "id": "L01",
+      "po": "PO-105",
+      "line": "L01",
+      "qty": 10
+    },
+    {
+      "receipt": "GRN-105-1",
+      "id": "L02",
+      "po": "PO-105",
+      "line": "L02",
+      "qty": 10
+    },
+    {
+      "receipt": "GRN-105-1",
+      "id": "L03",
+      "po": "PO-105",
+      "line": "L03",
+      "qty": 10
+    },
+    {
+      "receipt": "GRN-105-1",
+      "id": "L04",
+      "po": "PO-105",
+      "line": "L04",
+      "qty": 10
+    },
+    {
+      "receipt": "GRN-105-1",
+      "id": "L05",
+      "po": "PO-105",
+      "line": "L05",
+      "qty": 10
+    }
+  ],
+  "invoices": [
+    {
+      "id": 1,
+      "vendor": "APX",
+      "number": "OPEN-PO-101",
+      "po": "PO-101",
+      "issued": "2026-12-15",
+      "details": "opening balance",
+      "first_run": null
+    },
+    {
+      "id": 2,
+      "vendor": "ORB",
+      "number": "OPEN-PO-103",
+      "po": "PO-103",
+      "issued": "2026-12-15",
+      "details": "opening balance",
+      "first_run": null
+    }
+  ],
+  "invoice_lines": [
+    {
+      "invoice": 1,
+      "id": 1,
+      "product": "X1",
+      "qty": 40,
+      "price": "50000",
+      "po_line": "L01"
+    },
+    {
+      "invoice": 2,
+      "id": 1,
+      "product": "M331",
+      "qty": 10,
+      "price": "900",
+      "po_line": "L01"
+    }
+  ],
+  "allocations": [
+    {
+      "invoice": 1,
+      "invoice_line": 1,
+      "po": "PO-101",
+      "line": "L01",
+      "qty": 40,
+      "paise": 200000000,
+      "run": null,
+      "state": "approved"
+    },
+    {
+      "invoice": 2,
+      "invoice_line": 1,
+      "po": "PO-103",
+      "line": "L01",
+      "qty": 10,
+      "paise": 900000,
+      "run": null,
+      "state": "approved"
+    }
+  ]
+}

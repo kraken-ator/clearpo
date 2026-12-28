@@ -1,0 +1,75 @@
+{
+  "rounding_paise": 100,
+  "seconds": 5,
+  "invoice_split": true,
+  "quantity_split": true,
+  "aliases": {
+    "Apex Systems Pvt Ltd": "APX",
+    "Orbit Office Private Limited": "ORB"
+  },
+  "vendor_gstin": {"APX": "DEMO-GST-APX"},
+  "vendor_ids": {
+    "APX": "DEMO-APX",
+    "ORB": "DEMO-ORB"
+  },
+  "product_terms": {"APX": {"Notebook": "Laptop"}},
+  "descriptions": {
+    "Wireless Mouse": [
+      "Mouse"
+    ],
+    "Keyboard": [
+      "Keyboard"
+    ],
+    "Laptop": [
+      "Laptop"
+    ],
+    "Monitor": [
+      "Monitor"
+    ]
+  },
+  "bundle_names": {
+    "Desk bundle": [
+      "Keyboard",
+      "Mouse"
+    ],
+    "Workstation bundle": [
+      "Laptop",
+      "Mouse",
+      "Keyboard"
+    ]
+  },
+  "contracts": {
+    "TAX18": {
+      "rate": 18,
+      "terms": "Net 30"
+    },
+    "LOW": {
+      "lower": true,
+      "discount_reference": "REBATE-5",
+      "discount_paise": 500000
+    },
+    "SHIP": {
+      "freight_paise": 50000,
+      "trigger": "EXPRESS-42",
+      "date": "2026-12-26"
+    },
+    "VAR": {
+      "increase_paise": 2500,
+      "trigger": "INDEX-25",
+      "date": "2026-12-26"
+    },
+    "WHOLE": {
+      "quantity_split": false
+    },
+    "NOSPLIT": {
+      "invoice_split": false
+    },
+    "MIX": {
+      "rates": {
+        "X1": 18,
+        "K3": 5
+      }
+    }
+  },
+  "gross_limit_inr": 5000000
+}

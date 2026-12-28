@@ -1,0 +1,6 @@
+{
+ "source":"Synthetic buyer treasury register • v1",
+ "quotes":{"2026-12-26":{"USD":"85.00","GBP":"110.00","EUR":"95.00"},"2026-12-27":{"USD":"86.00","GBP":"111.00","EUR":"94.00"}},
+ "orders":{"FX-US":["USD",1000],"FX-GB":["GBP",1000],"FX-EU":["EUR",1000],"FX-CROSS":["INR",85000]},
+ "cross":{"FX-CROSS":"USD"}
+}
