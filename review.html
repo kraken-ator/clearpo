@@ -220,6 +220,49 @@ button.ref:hover{text-decoration:underline}
 #record .task select{max-width:100%}
 #record .task p{max-width:80ch}
 @media(max-width:600px){#record .policy button{width:100%}#record .policy{padding:16px}#record .matchPair{grid-template-columns:1fr}}
+/* Document links, recommendations and actions have separate visual roles. */
+#record{--violet:#6434b3;--sea:#006b62;--gold:#905100;--sky:#185eb0}
+[data-theme=dark] #record{--violet:#c6afff;--sea:#63e1c8;--gold:#ffca77;--sky:#90caff}
+#record .comparison .pad{gap:12px;align-items:center;flex-wrap:wrap}
+#record .docs{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+#record .docGroup{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.docGroup b,.aiPair small{font-size:11px;letter-spacing:.075em;text-transform:uppercase;font-weight:700}
+.docGroup b{color:var(--dim);margin-right:3px}
+.docGroup .ref{--doc:var(--sky);background:color-mix(in srgb,var(--doc) 9%,var(--surface));border-color:color-mix(in srgb,var(--doc) 35%,var(--edge));color:var(--doc);border-radius:9px}
+.docGroup.goods .ref{--doc:var(--sea)}
+.docGroup .ref:after{content:'›';margin-left:6px;font-size:16px}
+.docGroup .ref:hover,.docGroup .ref:focus-visible{border-color:var(--doc)}
+#record .docHelp{width:100%;color:var(--dim);font-size:13px}
+#record .aiCard{background:linear-gradient(115deg,#8953ff18,transparent 75%),var(--surface);border:1px solid #9665ed88;border-radius:16px;padding:20px;margin:0 0 18px;overflow-wrap:anywhere}
+#record .aiTitle{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:15px}
+#record .aiTitle h3{margin:0;display:flex;align-items:center;gap:10px;font-size:19px}
+#record .aiTitle .glyph{background:linear-gradient(140deg,#8753e6,#5042c6);color:white;width:34px;height:34px;padding:7px;border-radius:10px;margin:0}
+#record .aiTag{display:inline-flex;color:var(--violet);background:#9665ed1c;font-size:12px;padding:5px 10px;border-radius:20px;font-weight:650}
+#record .aiPair{display:grid;grid-template-columns:minmax(0,2fr) auto minmax(0,3fr);gap:16px;align-items:center;padding:14px 16px;background:var(--surface);border:1px solid var(--edge);border-radius:12px;margin-top:10px}
+.aiPair small{display:block;color:var(--dim);margin-bottom:6px}
+.aiPair .aiTarget small,.aiArrow{color:var(--violet)}
+.aiArrow{font-size:23px}
+.aiItems{display:flex;gap:6px;flex-wrap:wrap}
+.aiItems b{font-size:14px;padding:6px 10px;background:#9665ed14;border:1px solid #9665ed55;border-radius:8px;overflow-wrap:anywhere}
+#record .aiCard p{margin:12px 0 0;font-size:14px}
+#record .aiCard .nextCheck{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.nextCheck .glyph{color:var(--gold);flex-shrink:0}
+#record .kit-option{background:var(--surface);border:1px solid var(--edge);border-radius:12px;padding:14px;margin:12px 0}
+#record .kit-option.suggested{border-color:#9864efaa}
+#record .suggested h3{color:var(--violet)}
+#record .receivingBox{border-left:4px solid var(--sea)}
+#record .receivingBox h3 .glyph{color:var(--sea)}
+#record .verifyBox{border-left:4px solid var(--gold);padding:16px;border-radius:12px;background:linear-gradient(105deg,#f7ae2210,transparent),var(--surface);margin:14px 0}
+#record .verifyBox h3{margin-top:0}
+#record .trace{background:transparent;border-style:dashed;color:var(--dim)}
+#record #inspect>summary .glyph{color:var(--sky)}
+@media(max-width:700px){
+ #record .aiPair{grid-template-columns:minmax(0,1fr);gap:9px}
+ .aiArrow{transform:rotate(90deg);width:22px;line-height:1}
+ #record .aiCard{padding:14px}
+ .docGroup b{width:100%}
+ #record .docs{width:100%}
+}
 </style>
 <header><nav><a href="/" aria-label="ClearPO home"><b><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M35 9L22 2 4 12v20l18 10 13-7-7-4-6 3-11-6V16l11-6 6 3z" fill="#81e5c9"/><path d="M17 18l13-7 11 6-13 7z" fill="#fff"/><path d="M17 22l11 6 13-7v6l-13 7-11-6z" fill="#65b9dc"/></svg>ClearPO</b></a><span>Accounts payable &nbsp; / &nbsp; Local sandbox</span><button id="procurement">Procurement</button><button id="theme" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg><span id="themeLabel" style="display:inline;color:inherit"></span></button></nav></header>
 <dialog id="directory" aria-labelledby="directoryTitle"><div class=row><h2 id=directoryTitle>Procurement records</h2><button id=closeDirectory>Close</button></div><small>Sample orders and deliveries · View only</small><div class=actions id=directoryTabs></div><div id=directoryBody></div></dialog><main><div class=row><h1 id=title>Invoice workspace</h1><div class=actions><button id=back hidden>← Workspace</button><button id=newBtn hidden class=primary>＋ Upload PDF</button></div></div>
@@ -338,6 +381,7 @@ if(info.azure){
 }
 let filtered=[];
 const paths={
+ spark:'M10 3l2.4 6.6L19 12l-6.6 2.4L10 21l-2.4-6.6L1 12l6.6-2.4zM19 2v6m-3-3h6M20 17v4m-2-2h4',
  orders:'M6 4h12v17H6z M9 3h6v3H9z M9 11h6m-6 4h6',
  receipts:'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',
  vendors:'M3 21h18M5 21V4h10v17M15 10h4v11M8 8h3m-3 4h3m-3 4h3',
@@ -558,7 +602,7 @@ function decision(p,r,local,latest,route){
  const card=add(p,'section','','decision tone'+k),top=add(card,'div','','verdict');
  glyph(add(top,'div','','symbol'),k);
  const info=add(top,'div');
- add(info,'small',f.Vendor||'Unknown supplier');
+ add(info,'small',f.Vendor||(r.draft?.fields?.Vendor?'Suggested supplier · '+r.draft.fields.Vendor:'Unknown supplier'));
  add(info,'h2',latest?titles[k]:r.case?.resolved_by?'Original decision':titles[k]||k);
  const summary={Approved:Number(r.clarification)>0?'The full invoice amount has been approved.':r.already_released?'Already released. No additional clearance.':'All required checks passed.',Partial:local(hold)+' awaits receipt confirmation.',Review:r.case?.action||'Check the flagged evidence.',Rejected:r.original?'Already recorded. No additional amount cleared.':'No additional amount has been approved.',Failed:'Check the execution log before retrying.'};
  if(check==='MAT-002')summary.Review=r.candidates?.length?'Confirm which components were supplied before clearing this bundle.':'Check the component prices, quantities and receipts against the order.';
@@ -625,10 +669,17 @@ function decision(p,r,local,latest,route){
  if(!po&&!lines.length&&!r.candidates?.some(c=>c.po))return;
  const block=add(p,'section','','comparison'),head=add(block,'div','','row pad');
  glyph(add(head,'h2',lines.length?'Three-way match':'Order references'),lines.length?'chart':'orders');
- const refs=add(head,'div','','actions');
- if(po)refButton(refs,'orders',po);
- for(const id of ids)refButton(refs,'receipts',id);
- for(const c of r.candidates||[])if(c.po)refButton(refs,'orders',c.po);
+ const refs=add(head,'div','','docs');
+ function docLinks(type,label,keys){
+  if(!keys.length)return;
+  const group=add(refs,'div','',type==='orders'?'docGroup':'docGroup goods');
+  add(group,'b',label);
+  for(const id of keys)refButton(group,type,id)
+ }
+ const orders=[...new Set([po,...(r.candidates||[]).map(c=>c.po)].filter(Boolean))];
+ docLinks('orders',orders.length>1?'Possible orders':'Purchase order',orders);
+ docLinks('receipts',ids.size===1?'Goods receipt':'Goods receipts',[...ids]);
+ if(orders.length||ids.size)add(head,'div',ids.size?'Open an order to check prices and quantities. Open a receipt to verify what arrived.':'Open an order to check the products, prices and quantities.','docHelp');
  if(!lines.length)return;
  const ordered=[...lines].sort((a,b)=>Number(b.held>0)-Number(a.held>0));
  table(block,['Item','Billed','Ordered','Received','Already used',latest?'Last approved':'Approved now','Outcome'],ordered,(l,td)=>{
@@ -641,7 +692,7 @@ function decision(p,r,local,latest,route){
   glyph(add(result,'span',tone==='Approved'?'Matched':tone==='Partial'?left+' held':tone,'badge '+tone),tone);
   if(l.held>0)add(result,'small',local(l.held))
  });
- add(block,'div','Already used counts units set aside for earlier invoices. Select an order or receipt above to see the latest numbers.','caption')
+ add(block,'div','Already used means units set aside for earlier invoices. Linked records show the latest balances.','caption')
 }
 
 glyph($('toggleFilters'),'filter');
@@ -978,6 +1029,7 @@ function show(r){
  for(const [i,group] of r.bundle_groups.entries()){
  const names=group.map(l=>l.name),option=add(n,'div','','kit-option');
  const suggested=proposed&&same(proposed,names);
+ if(suggested)option.classList.add('suggested');
  add(option,'h3','Option '+(i+1)+(suggested?' · Suggested components':''));
  table(option,['Component','PO unit price','Received','Committed','Available','Needed'],group,(l,cell)=>{
  cell(l.name);cell(local(l.price));cell(l.received);cell(l.prior);cell(l.available);cell(r.bundle_quantity)
@@ -990,7 +1042,7 @@ function show(r){
 
  }
  if(r.manual_product&&r.status==='Review'&&!r.parent&&!records.some(y=>y.correction?.source_run===r.id)){
- const panel=add(s,'div','','note');
+ const panel=add(s,'div','','note verifyBox');
  if(!r.dispute)offer('Check product model',panel,'Review',6);
  add(panel,'h3',r.dispute?'Model check':'Which product arrived?');
  const pair=add(panel,'div','','matchPair');
@@ -1010,21 +1062,36 @@ function show(r){
   }
  }
  if(r.semantic){
- const a=r.semantic, panel=add(s,'div','','note');
- add(panel,'h3','AI match suggestions');
- add(panel,'small','Suggestions only. ClearPO still checks the order and delivery records.');
+ const a=r.semantic,panel=document.createElement('div');
+ panel.className='aiCard';s.prepend(panel);
+ const title=add(panel,'div','','aiTitle');
+ glyph(add(title,'h3','AI match suggestions'),'spark');
+ add(title,'span',a.status!=='complete'?'Incomplete':a.results.some(x=>x.match)?'Needs verification':'No reliable match','aiTag');
  if(a.status!=='complete')add(panel,'p','AI suggestions could not be completed. Check the invoice manually.');
  for(const x of a.results){
- const target=Array.isArray(x.match)?x.match.join(' + '):x.match;
- add(panel,'p',({field:'Field',product:'Product',bundle:'Bundle'})[x.kind]+' · '+x.source+(x.value?' = '+x.value:'')+' → '+(target||'No reliable match'));
+ const target=x.match;
+ const pair=add(panel,'div','','aiPair'),src=add(pair,'div');
+ add(src,'small',x.kind==='field'?'Invoice label':'On the invoice');
+ add(src,'b',x.source+(x.value?' · '+x.value:''));
+ add(pair,'span','→','aiArrow').setAttribute('aria-hidden','true');
+ const dest=add(pair,'div','','aiTarget');
+ add(dest,'small',x.kind==='field'?'Suggested field':(x.po?'Order '+x.po+' · ':'')+(x.kind==='bundle'?'Possible components':'Possible product'));
+ if(target){
+  const tags=add(dest,'div','','aiItems');
+  for(const item of Array.isArray(target)?target:[target])add(tags,'b',item)
+ }else{
+  add(dest,'b','No clear match');
+  add(panel,'p',x.kind==='bundle'?'Ask the supplier for a list of the items in this kit.':x.kind==='product'?'Check the product model against the order.':'Check the original label before entering a value.','nextCheck')
+ }
  if(x.method==='exact component list')add(panel,'small','The AI made no suggestion. The listed items match one set on the order.');
  if(x.method==='component check')add(panel,'small','The suggested list did not match all the items.');
  if(!target)continue;
  if(x.kind==='field')add(panel,'small','Page '+x.page+' · Check the printed label and use the field editor below only if verified.');
- if(x.kind==='bundle')add(panel,'small','Verify every component with the supplier. Price alone cannot confirm the bundle.');
+ if(x.kind==='bundle')glyph(add(panel,'p','Check each item against the packing list or supplier confirmation before approving.','nextCheck'),'Review');
+ if(x.kind==='product')glyph(add(panel,'p','Verify the model against supplier records before confirming this match.','nextCheck'),'Review');
  const kit=x.kind==='bundle'&&r.reason.startsWith('MAT-001');
  if((x.kind==='product'||kit)&&f.rows.length===1&&!records.some(y=>y.correction?.source_run===r.id)){
- if(!r.manual_product){confirmationBox(panel,r,x,kit);offer(kit?'Check kit contents':'Check product model',panel,'Review',5)}
+ if(!r.manual_product){const verify=add(s,'div','','note verifyBox');confirmationBox(verify,r,x,kit);offer(kit?'Check kit contents':'Check product model',verify,'Review',5)}
  }
  }
  }
@@ -1057,10 +1124,10 @@ function show(r){
  const next=records.find(x=>!x.parent&&x.correction?.source_run===r.id);
  if(!next&&!r.parent&&r.status==='Review'&&((r.candidates?.length&&(r.reason.startsWith('PO-003')||r.reason.startsWith('MAT-002')&&f.rows.length===1))||r.recoverable)){
  const bundle=r.reason.startsWith('MAT-002');
- const choice=add(n,'div','','task');
+ const choice=add(n,'div','','task verifyBox');
  const choiceTitle=bundle?'Check kit contents':r.recoverable?'Check invoice number':'Choose the correct order';
  add(choice,'h3',choiceTitle);
- offer(choiceTitle,bundle?n:choice,'orders',6);
+ offer(choiceTitle,bundle&&r.semantic?s:bundle?n:choice,'orders',6);
  let form=add(choice,'div','',bundle?'kit-verify':'actions'),field=add(form,r.recoverable?'input':'select');
  field.setAttribute('aria-label','Confirmed value');
  if(r.recoverable)field.placeholder='Exact printed document number';
