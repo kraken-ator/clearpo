@@ -8,7 +8,9 @@ Use the built-in samples or fictional invoices. Never upload real supplier, bank
 
 No installation or API key is needed. Start in a fresh workspace and use one browser tab.
 
-1. Open [ClearPO](https://clearpo.onrender.com/) and select **Try a sample**.
+On your first visit, a short tour highlights the sample invoices, PDF uploads, procurement records and test cases. Use **Back** or **Next** to move between steps. **Skip tour** or Escape closes it at any step. ClearPO remembers your choice in this browser. Select **Take a quick tour** on the workspace to replay it.
+
+1. Open [ClearPO](https://clearpo.onrender.com/). Select **Choose a sample** at the end of the tour or **Try a sample** on the workspace.
 2. Choose **All items delivered**. The check starts automatically.
 3. Look for **Invoice approved** and **₹15,00,000** cleared.
 4. Open **PO-101** to check the order, then open **GRN-101-1** and **GRN-101-2** to verify the deliveries. GRN means *goods receipt note*.
