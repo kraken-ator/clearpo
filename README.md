@@ -8,7 +8,7 @@ If a supplier bills for 30 keyboards and only 25 have arrived, ClearPO can appro
 
 ## Try it in two minutes
 
-Open the demo and select **Try a sample**. No installation or API key is needed.
+Open the demo and follow the quick tour to **Choose a sample**. You can also select **Skip tour** at any step and use **Try a sample** on the workspace. No installation or API key is needed.
 
 | Choose | What to look for |
 | --- | --- |
