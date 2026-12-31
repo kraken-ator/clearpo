@@ -11,7 +11,7 @@ section,aside{background:white;border:1px solid #dfe5eb;border-radius:14px;min-w
 nav b{display:flex;align-items:center;gap:10px;cursor:pointer}nav svg{width:40px;height:40px}
 .hero{background:linear-gradient(115deg,#102e41,#10595c);color:white;position:relative;padding:26px 28px}.hero h2{font-size:22px}.hero p{color:#d3e8e9;margin:5px 0 18px}.hero button{color:#133549;border:0}.hero button:first-child{background:#92edd3}.hero button:hover{background:#ddfff7}
 #notice{background:#fff7e9;padding:20px;border:1px solid #efdbb3;border-radius:12px;margin-bottom:18px}#notice p{margin:6px 0 14px}
-#guide{padding:18px;margin-bottom:16px}.stats b{color:#104c50}#stats div:nth-child(3) b{color:#a0530c}
+.stats b{color:#104c50}#stats div:nth-child(3) b{color:#a0530c}
 #file::file-selector-button{border:0;border-radius:5px;background:#d7efe9;color:#12544b;padding:7px 12px;margin-right:10px;cursor:pointer}
 nav a{color:white;text-decoration:none} .actions{align-items:center} #export:disabled{cursor:default}
 
@@ -263,6 +263,21 @@ button.ref:hover{text-decoration:underline}
  .docGroup b{width:100%}
  #record .docs{width:100%}
 }
+html:has(#tour[open]){overflow:hidden}
+#tourSpot{position:fixed;pointer-events:none;z-index:9999;border-radius:14px;border:2px solid #69e6cd;box-shadow:0 0 0 100vmax rgb(3 10 22 / 72%),0 0 16px #4eead488}
+#tour{position:fixed;inset:auto;margin:0;padding:0;width:min(390px,94vw);max-height:94dvh;overflow:auto;border:1px solid var(--edge);border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:0 18px 60px #0005}
+#tour::backdrop{background:transparent}
+#tour .tourTop{position:sticky;top:0;background:var(--surface);padding:14px 18px 8px;gap:4px}
+#tour .tourBody{padding:0 18px 16px}
+#tourStep,#homeTools #help{color:var(--blue);font-weight:650}
+#tourSkip{padding:7px 10px}
+#tour h2{font-size:21px;line-height:1.22;letter-spacing:-.55px;outline:none;margin:14px 0 7px}
+#tour p{font-size:15px;margin:0 0 18px}
+#tourTrack{background:var(--edge);height:4px;border-radius:8px;overflow:hidden}
+#tourTrack span{display:block;height:100%;background:linear-gradient(90deg,#4384ff,#12b997)}
+#tourNext{margin-left:auto}
+#tour button:focus-visible,#help:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#homeTools #help{display:flex;align-items:center;gap:8px}
 </style>
 <header><nav><a href="/" aria-label="ClearPO home"><b><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M35 9L22 2 4 12v20l18 10 13-7-7-4-6 3-11-6V16l11-6 6 3z" fill="#81e5c9"/><path d="M17 18l13-7 11 6-13 7z" fill="#fff"/><path d="M17 22l11 6 13-7v6l-13 7-11-6z" fill="#65b9dc"/></svg>ClearPO</b></a><span>Accounts payable &nbsp; / &nbsp; Local sandbox</span><button id="procurement">Procurement</button><button id="theme" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg><span id="themeLabel" style="display:inline;color:inherit"></span></button></nav></header>
 <dialog id="directory" aria-labelledby="directoryTitle"><div class=row><h2 id=directoryTitle>Procurement records</h2><button id=closeDirectory>Close</button></div><small>Sample orders and deliveries · View only</small><div class=actions id=directoryTabs></div><div id=directoryBody></div></dialog><main><div class=row><h1 id=title>Invoice workspace</h1><div class=actions><button id=back hidden>← Workspace</button><button id=newBtn hidden class=primary>＋ Upload PDF</button></div></div>
@@ -281,8 +296,15 @@ button.ref:hover{text-decoration:underline}
 <p>Demo history resets after an hour of inactivity or a server restart. Your last request was not processed. Start a new workspace and upload the sample again.</p>
 <button class="primary" onclick="location.reload()">Start new workspace</button></dialog>
 <div id=home><section class=hero><h2 id=summary>Check an invoice</h2><p><span id=homeHint>Choose a sample or upload a test PDF. ClearPO checks what you ordered, what arrived and what the supplier billed.</span></p><div class=actions><button id=queue hidden>Needs attention</button><button id=try>Try a sample</button><button id=uploadHome>Upload a PDF</button></div></section>
-<div id=homeTools><button id=openLab>Test cases</button><button id=help aria-expanded=false aria-controls=guide>How it works</button></div>
-<section id=guide class=pad hidden><h2>How matching works</h2><p>We check each item against the purchase order and delivery records. If you ordered 10, received 8 and already approved 3, only 5 more can be approved.</p><p>Partial means we approved part of the bill. Review means we need you to check something. ClearPO never sends money.</p><button id=closeGuide>Close guide</button></section>
+<div id=homeTools><button id=openLab>Test cases</button><button id=help aria-haspopup="dialog" aria-controls="tour"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>Take a quick tour</button></div>
+<div id=tourSpot hidden aria-hidden=true></div>
+<dialog id=tour aria-labelledby=tourTitle aria-describedby=tourIntro>
+<div class="row tourTop"><span id=tourStep></span><button id=tourSkip>Skip tour</button></div>
+<div class=tourBody>
+<div id=tourTrack aria-hidden=true><span id=tourFill></span></div>
+<h2 id=tourTitle tabindex=-1></h2><p id=tourIntro></p>
+<div class=row><button id=tourBack>Back</button><button id=tourNext class=primary>Next →</button></div>
+</div></dialog>
 <details id="insights" hidden><summary>View totals and approval rates</summary><section class=stats id=stats></section><section class="pad">
 <div class="row"><h3>First decisions</h3><small id="basis"></small></div>
 <div class="stats" id="rates"></div>
@@ -779,8 +801,71 @@ function blocked(kind){
 $('queue').onclick=()=>{$('reset').click(); $('find').value='';$('filter').value='queue';historyView();$('filter').focus()};
 $('severity').onchange=$('age').onchange=$('blocking').onchange=$('owner').onchange=$('stage').onchange=historyView;$('reset').onclick=()=>{$('severity').value=$('age').value=$('blocking').value='';$('owner').value=$('stage').value='';$('find').value='';$('filter').value='';historyView()};
 $('try').onclick=()=>{page('intake','New invoice');$('samples').querySelector('button')?.focus()};
-$('help').onclick=()=>{$('guide').hidden=!$('guide').hidden;$('help').setAttribute('aria-expanded',String(!$('guide').hidden))};
-$('closeGuide').onclick=()=>{$('help').click();$('help').focus()};
+// First visit is scoped to this browser. The demo has no user accounts.
+const tourKey='clearpo-workspace-tour-v1';
+function startTour(){
+ const dialog=$('tour'),spot=$('tourSpot');
+ if(dialog.open||$('home').hidden)return;
+ const steps=[
+  ['try','Welcome to ClearPO','Start with a sample invoice. ClearPO checks what the supplier billed against what you ordered and received. No money is sent.'],
+  ['uploadHome','Have a test invoice?','Choose Upload a PDF to check your own example. Use sample data only. You can review the original PDF alongside the details ClearPO reads.'],
+  ['procurement','See what was ordered and delivered','Open Procurement to look up suppliers, purchase orders and delivery records. These are the records ClearPO uses to check each invoice.'],
+  ['openLab','Explore tricky cases','Open Test cases to see how ClearPO handles missing deliveries, duplicate invoices or unclear items. Practice stays separate from your main invoices.'],
+  ...($('historyPanel').hidden?[]:[['find','Find a previous check','Search invoice history by invoice number, supplier or order. Open a result to see what was approved and what still needs attention.']]),
+  ['try','Ready for your first check?','Choose “All items delivered” for a straightforward match or “Partial delivery” to see why part of a bill stays on hold. Results appear in Invoice history.']
+ ];
+ let index=0;
+ const previousY=window.scrollY;
+ function place(){
+  if(!dialog.open)return;
+  const target=$(steps[index][0]),pad=6,gap=18;
+  dialog.style.maxHeight='94dvh';
+  const height=dialog.offsetHeight,width=dialog.offsetWidth;
+  const y=target.getBoundingClientRect();
+  if(y.top<10||y.bottom>innerHeight-10||Math.max(y.top,innerHeight-y.bottom)<height+gap+10)
+   target.scrollIntoView({block:'start',behavior:'instant'});
+  const r=target.getBoundingClientRect();
+  const below=innerHeight-r.bottom,above=r.top;
+  const down=below>=height+gap+10||below>=above;
+  const room=(down?below:above)-gap-10;
+  dialog.style.maxHeight=Math.max(Math.min(155,innerHeight-20),room)+'px';
+  const top=down?r.bottom+gap:r.top-gap-dialog.offsetHeight;
+  dialog.style.top=Math.max(8,Math.min(top,innerHeight-dialog.offsetHeight-8))+'px';
+  dialog.style.left=Math.max(6,Math.min(r.left+r.width/2-width/2,innerWidth-width-6))+'px';
+  Object.assign(spot.style,{left:r.left-pad+'px',top:r.top-pad+'px',width:r.width+2*pad+'px',height:r.height+2*pad+'px'});
+ }
+ function draw(){
+  const [,title,body]=steps[index];
+  $('tourStep').textContent='Quick tour · '+(index+1)+' of '+steps.length;
+  $('tourFill').style.width=100*(index+1)/steps.length+'%';
+  $('tourTitle').textContent=title;
+  $('tourIntro').textContent=body;
+  $('tourBack').hidden=index===0;
+  $('tourNext').textContent=index===steps.length-1?'Choose a sample':'Next →';
+  dialog.scrollTop=0;
+  place();
+  $('tourTitle').focus({preventScroll:true});
+ }
+ function finish(openSamples){
+  window.removeEventListener('resize',place);
+  spot.hidden=true;
+  dialog.close();
+  try{localStorage.setItem(tourKey,'seen')}catch{}
+  if(openSamples)$('try').click();
+  else window.scrollTo(0,previousY);
+ }
+ $('tourSkip').onclick=()=>finish(false);
+ dialog.oncancel=e=>{e.preventDefault();finish(false)};
+ $('tourBack').onclick=()=>{if(index>0){index--;draw()}};
+ $('tourNext').onclick=()=>{if(index===steps.length-1)return finish(true);index++;draw()};
+ dialog.showModal();spot.hidden=false;draw();
+ window.addEventListener('resize',place);
+}
+$('help').onclick=startTour;
+function welcomeIfNew(){
+ try{if(localStorage.getItem(tourKey))return}catch{return}
+ if(!records.length&&$('lab').hidden&&!document.querySelector('dialog[open]'))startTour();
+}
 $('export').onclick=()=>{
  const rows=[['Run','Invoice','Supplier','Order','Decision','Time','Currency','Cleared native','Cleared INR','Case','Owner','Priority','Policy'],...filtered.map(r=>[r.id,r.fields.Invoice,r.fields.Vendor,r.fields.PO,r.status,r.at,r.fields.Currency,r.approved,r.approved_inr??r.approved,r.case?.state,r.case?.owner,r.case?.priority,r.reason])];
  const csv=rows.map(row=>row.map(v=>{let x=String(v??'');return '"'+(/^\s*[=+@-]/.test(x)?"'":"")+x.replaceAll('"','""')+'"'}).join(',')).join('\r\n');
@@ -1323,6 +1408,6 @@ $('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag')};$('
 (async()=>{let info=await(await requestDemo('/info')).json();automaticGRN=!!info.automatic_grn;hash=info.partial;caseUI(info);await refresh();
  const names=['All items delivered','Partial delivery','Missing order number','Unclear bundle','Missing invoice number','Different product wording','Unusual invoice label','Itemised kit'];
  (await(await requestDemo('/samples')).json()).forEach((f,i)=>{let b=btn($('samples'),names[i]||f,async()=>run('/run',await(await requestDemo('/samples/'+f)).blob()));add(b,'small',['30 laptops','5 keyboards short','Two possible orders','Two possible sets','Check the PDF','Portable computer X1','Billing Ref','Laptop, keyboard and mouse'][i]||'')});
- page('home','Invoice workspace')
+ page('home','Invoice workspace');welcomeIfNew()
 })().catch(e=>$('msg').textContent=e.offline?e.message:'Workspace could not load. Restart the local server.')
 </script></html>
